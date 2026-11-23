@@ -136,7 +136,7 @@ exports[`End of Day screen through the day 1`] = `
             " "
             <tbody>
               <tr>
-                <td>"Cash / Coins (Retail shops)"</td>
+                <td>"Coins"</td>
                 <td class="num" data-l="Report">"R 1 547,50"</td>
                 <td class="num" data-l="Deposited">"R 1 497,50"</td>
                 <td class="num var-neg" data-l="Variance">"−R 50,00"</td>
@@ -445,7 +445,7 @@ exports[`End of Day screen through the day 2`] = `
             " "
             <tbody>
               <tr>
-                <td>"Cash / Coins (Retail shops)"</td>
+                <td>"Coins"</td>
                 <td class="num" data-l="Report">"R 1 547,50"</td>
                 <td class="num" data-l="Deposited">"R 1 497,50"</td>
                 <td class="num var-neg" data-l="Variance">"−R 50,00"</td>
@@ -756,7 +756,7 @@ exports[`End of Day screen through the day 3`] = `
             " "
             <tbody>
               <tr>
-                <td>"Cash / Coins (Retail shops)"</td>
+                <td>"Coins"</td>
                 <td class="num" data-l="Report">"R 1 547,50"</td>
                 <td class="num" data-l="Deposited">"R 1 497,50"</td>
                 <td class="num var-neg" data-l="Variance">"−R 50,00"</td>
@@ -1069,7 +1069,7 @@ exports[`End of Day screen through the day 4`] = `
             " "
             <tbody>
               <tr>
-                <td>"Cash / Coins (Retail shops)"</td>
+                <td>"Coins"</td>
                 <td class="num" data-l="Report">"R 1 547,50"</td>
                 <td class="num" data-l="Deposited">"R 1 497,50"</td>
                 <td class="num var-neg" data-l="Variance">"−R 50,00"</td>
@@ -1408,7 +1408,7 @@ exports[`End of Day screen through the day 5`] = `
             " "
             <tbody>
               <tr>
-                <td>"Cash / Coins (Retail shops)"</td>
+                <td>"Coins"</td>
                 <td class="num" data-l="Report">"R 1 547,50"</td>
                 <td class="num" data-l="Deposited">"R 1 497,50"</td>
                 <td class="num var-neg" data-l="Variance">"−R 50,00"</td>
@@ -1742,7 +1742,7 @@ exports[`End of Day screen through the day 6`] = `
             " "
             <tbody>
               <tr>
-                <td>"Cash / Coins (Retail shops)"</td>
+                <td>"Coins"</td>
                 <td class="num" data-l="Report">"R 1 535,50"</td>
                 <td class="num" data-l="Deposited">"R 1 485,50"</td>
                 <td class="num var-neg" data-l="Variance">"−R 50,00"</td>
@@ -2042,7 +2042,7 @@ exports[`End of Day screen through the day 7`] = `
             " "
             <tbody>
               <tr>
-                <td>"Cash / Coins (Retail shops)"</td>
+                <td>"Coins"</td>
                 <td class="num" data-l="Report">"R 1 547,50"</td>
                 <td class="num" data-l="Deposited">"R 1 497,50"</td>
                 <td class="num var-neg" data-l="Variance">"−R 50,00"</td>
@@ -2351,7 +2351,7 @@ exports[`End of Day screen through the day 8`] = `
             " "
             <tbody>
               <tr>
-                <td>"Cash / Coins (Retail shops)"</td>
+                <td>"Coins"</td>
                 <td class="num" data-l="Report">"R 1 547,50"</td>
                 <td class="num" data-l="Deposited">"R 1 497,50"</td>
                 <td class="num var-neg" data-l="Variance">"−R 50,00"</td>
@@ -2597,7 +2597,7 @@ exports[`End of Day table: one view at a time, switched with the shop buttons 2`
 {
   "all": [
     "Payment type | Report | Deposited | Variance",
-    "Cash / Coins (Retail shops) | R 1 547,50 | R 1 497,50 | −R 50,00",
+    "Coins | R 1 547,50 | R 1 497,50 | −R 50,00",
     "CashGuard | R 10 500,00 | R 10 150,00 | −R 350,00",
     "Credit card | R 8 450,75 | R 6 950,75 | −R 1 500,00  [bigvar]",
     "Credit card CBM | R 410,00 | R 410,00 | R 0,00",
@@ -2609,7 +2609,7 @@ exports[`End of Day table: one view at a time, switched with the shop buttons 2`
   ],
   "wholesale": [
     "Payment type | Report | Deposited | Variance",
-    "Cash | R 1 500,00 | R 1 450,00 | −R 50,00",
+    "Coins | R 1 500,00 | R 1 450,00 | −R 50,00",
     "CashGuard | R 2 000,00 | R 2 000,00 | R 0,00",
     "Credit card | R 3 200,50 | R 3 200,50 | R 0,00",
     "Credit card CBM | R 410,00 | R 410,00 | R 0,00",
@@ -2696,7 +2696,7 @@ exports[`download the PDF report 2`] = `
 ["setTextColor",31,28,24]
 ["setFont","helvetica","normal"]
 ["setFontSize",8.5]
-["text","Cash / Coins (Retail shops)",16,50.5,null]
+["text","Coins",16,50.5,null]
 ["text","R 1 500,00",77.94444444444444,50.5,{"align":"right"}]
 ["text","R 1 450,00",103.38888888888889,50.5,{"align":"right"}]
 ["text","R 35,50",128.83333333333331,50.5,{"align":"right"}]
@@ -3017,7 +3017,7 @@ exports[`download the day as CSV 1`] = `
 Date,2026-10-28
 
 Payment type,Wholesale report,Wholesale deposited,Aeroton Retail report,Aeroton Retail deposited,City Deep Retail report,City Deep Retail deposited,All shops report,All shops deposited,Variance
-Cash / Coins (Retail shops),1500.00,1450.00,35.50,35.50,12.00,12.00,1547.50,1497.50,-50.00
+Coins,1500.00,1450.00,35.50,35.50,12.00,12.00,1547.50,1497.50,-50.00
 CashGuard,2000.00,2000.00,5400.00,5000.00,3100.00,3150.00,10500.00,10150.00,-350.00
 Credit card,3200.50,3200.50,2750.25,2750.25,1999.95,1980.00,7950.70,7930.75,-19.95
 Credit card CBM,410.00,410.00,0.00,0.00,0.00,0.00,410.00,410.00,0.00
@@ -3056,7 +3056,7 @@ exports[`download the day as CSV 3`] = `
 Date,2026-10-17
 
 Payment type,Wholesale report,Wholesale deposited,Aeroton Retail report,Aeroton Retail deposited,All shops report,All shops deposited,Variance
-Cash / Coins (Retail shops),1500.00,1450.00,35.50,35.50,1535.50,1485.50,-50.00
+Coins,1500.00,1450.00,35.50,35.50,1535.50,1485.50,-50.00
 CashGuard,2000.00,2000.00,5400.00,5000.00,7400.00,7000.00,-400.00
 Credit card,3200.50,3200.50,2750.25,2750.25,5950.75,5950.75,0.00
 Credit card CBM,410.00,410.00,0.00,0.00,410.00,410.00,0.00

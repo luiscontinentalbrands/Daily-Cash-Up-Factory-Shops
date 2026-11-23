@@ -3,7 +3,7 @@
 // Plain JavaScript with no page or database access, so it runs in the browser and in Node.
 
 export const METHODS = [
-  { k: "cash", l: "Cash" },
+  { k: "cash", l: "Coins" },
   { k: "cashguard", l: "CashGuard" },
   { k: "card", l: "Credit card" },
   { k: "cardcbm", l: "Credit card CBM" }, // Wholesale and Aeroton Retail
@@ -46,7 +46,7 @@ export const methodsFor = dept =>
         : true,
   );
 export const methodLabel = (m, dept) =>
-  m.k === "cash" ? (isRetail(dept) ? "Coins" : dept === "wholesale" ? "Cash" : "Cash / Coins (Retail shops)") : m.l;
+  m.k === "cash" ? "Coins" : m.l; // every shop calls its cash line Coins
 const fmt = new Intl.NumberFormat("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const R = v => "R " + fmt.format(v || 0);
 export const RV = v => {

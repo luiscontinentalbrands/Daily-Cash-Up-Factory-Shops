@@ -214,14 +214,14 @@ exports[`cashier reopens own sheet (tap twice), not after the day is closed 6`] 
           " "
           <tbody>
             <tr>
-              <td>"Cash"</td>
+              <td>"Coins"</td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1500.00" disabled aria-label="Cash per report">
+                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1500.00" disabled aria-label="Coins per report">
               </td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1450.00" disabled aria-label="Cash deposited">
+                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1450.00" disabled aria-label="Coins deposited">
               </td>
               " "
               <td class="num var-neg" id="v-cash">"−R 50,00"</td>
@@ -951,7 +951,7 @@ exports[`manager sign-off: waiting for shops, different person, success 5`] = `
             " "
             <tbody>
               <tr>
-                <td>"Cash / Coins (Retail shops)"</td>
+                <td>"Coins"</td>
                 <td class="num" data-l="Report">"R 1 547,50"</td>
                 <td class="num" data-l="Deposited">"R 1 497,50"</td>
                 <td class="num var-neg" data-l="Variance">"−R 50,00"</td>
@@ -1463,14 +1463,14 @@ exports[`signing a shop sheet: checks, then the signature and the audit entry 5`
           " "
           <tbody>
             <tr>
-              <td>"Cash"</td>
+              <td>"Coins"</td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="100.00" disabled aria-label="Cash per report">
+                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="100.00" disabled aria-label="Coins per report">
               </td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value disabled aria-label="Cash deposited">
+                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value disabled aria-label="Coins deposited">
               </td>
               " "
               <td class="num var-neg" id="v-cash">"−R 100,00"</td>

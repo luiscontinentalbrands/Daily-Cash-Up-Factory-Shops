@@ -665,14 +665,14 @@ exports[`empty sheets, as their own cashier/manager 1`] = `
           " "
           <tbody>
             <tr>
-              <td>"Cash"</td>
+              <td>"Coins"</td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Cash per report">
+                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Coins per report">
               </td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Cash deposited">
+                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Coins deposited">
               </td>
               " "
               <td class="num var-zero" id="v-cash">"R 0,00"</td>
@@ -2119,14 +2119,14 @@ exports[`older stored data is tidied on load (Retail EFT into card, no Shop2Shop
 ## wholesale rows
 <tbody>
   <tr>
-    <td>"Cash"</td>
+    <td>"Coins"</td>
     " "
     <td class="inp">
-      <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Cash per report">
+      <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Coins per report">
     </td>
     " "
     <td class="inp">
-      <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Cash deposited">
+      <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Coins deposited">
     </td>
     " "
     <td class="num var-zero" id="v-cash">"R 0,00"</td>
@@ -2452,14 +2452,14 @@ exports[`sheets with figures, draft and signed, seen by different roles 1`] = `
           " "
           <tbody>
             <tr>
-              <td>"Cash"</td>
+              <td>"Coins"</td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1500.00" aria-label="Cash per report">
+                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1500.00" aria-label="Coins per report">
               </td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1450.00" aria-label="Cash deposited">
+                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1450.00" aria-label="Coins deposited">
               </td>
               " "
               <td class="num var-neg" id="v-cash">"−R 50,00"</td>
@@ -3693,14 +3693,14 @@ exports[`sheets with figures, draft and signed, seen by different roles 4`] = `
           " "
           <tbody>
             <tr>
-              <td>"Cash"</td>
+              <td>"Coins"</td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1500.00" disabled aria-label="Cash per report">
+                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1500.00" disabled aria-label="Coins per report">
               </td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1450.00" disabled aria-label="Cash deposited">
+                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1450.00" disabled aria-label="Coins deposited">
               </td>
               " "
               <td class="num var-neg" id="v-cash">"−R 50,00"</td>
@@ -4880,14 +4880,14 @@ exports[`sheets with figures, draft and signed, seen by different roles 7`] = `
           " "
           <tbody>
             <tr>
-              <td>"Cash"</td>
+              <td>"Coins"</td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1500.00" disabled aria-label="Cash per report">
+                <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1500.00" disabled aria-label="Coins per report">
               </td>
               " "
               <td class="inp">
-                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1450.00" disabled aria-label="Cash deposited">
+                <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1450.00" disabled aria-label="Coins deposited">
               </td>
               " "
               <td class="num var-neg" id="v-cash">"−R 50,00"</td>
@@ -6252,14 +6252,14 @@ Saved for everyone · 28 Oct, 10:00
 exports[`updates from another device: re-render, or patch while typing, or drop a stale draft 1`] = `
 ## re-rendered, first row
 <tr>
-  <td>"Cash"</td>
+  <td>"Coins"</td>
   " "
   <td class="inp">
-    <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1.00" aria-label="Cash per report">
+    <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1.00" aria-label="Coins per report">
   </td>
   " "
   <td class="inp">
-    <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="2.00" aria-label="Cash deposited">
+    <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="2.00" aria-label="Coins deposited">
   </td>
   " "
   <td class="num var-pos" id="v-cash">"+R 1,00"</td>

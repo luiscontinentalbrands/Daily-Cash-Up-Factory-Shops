@@ -160,7 +160,7 @@ exports[`attach files: PDF pages kept, figures read from the last page; other fi
       "data:image/jpeg;base64,aW1hZ2UvanBlZ3w5ODl4MTQwMHxvcHMgMnxxI"
     ]
   ],
-  "message": "Photo saved. Filled Cash from the report. Check each figure against the slip before signing. Only the first 6 pages of z-report.pdf were kept.Show what the reader saw{\\"cash\\": 42, \\"readable\\": true}",
+  "message": "Photo saved. Filled Coins from the report. Check each figure against the slip before signing. Only the first 6 pages of z-report.pdf were kept.Show what the reader saw{\\"cash\\": 42, \\"readable\\": true}",
   "ai": 1
 }
 `;
@@ -168,7 +168,7 @@ exports[`attach files: PDF pages kept, figures read from the last page; other fi
 exports[`attach files: PDF pages kept, figures read from the last page; other files refused 2`] = `
 ## pdf message
 <div class="msg" id="scan-msg" style="flex-basis:100%">
-  "Photo saved. Filled Cash from the report. Check each figure against the slip before signing."
+  "Photo saved. Filled Coins from the report. Check each figure against the slip before signing."
   " Only the first 6 pages of z-report.pdf were kept."
   <details style="margin-top:6px">
     <summary style="cursor:pointer">"Show what the reader saw"</summary>
@@ -268,7 +268,7 @@ exports[`photo reader: an unknown model moves on to the next model 1`] = `
     "vertex:global gemini-3.1-flash-lite"
   ],
   "remembered": "{\\"r\\":\\"vertex-global\\",\\"m\\":\\"gemini-3.1-flash-lite\\"}",
-  "message": "Photo saved. Filled Cash from the report. Check each figure against the slip before signing.Show what the reader saw{\\"cash\\": 5, \\"readable\\": true}"
+  "message": "Photo saved. Filled Coins from the report. Check each figure against the slip before signing.Show what the reader saw{\\"cash\\": 5, \\"readable\\": true}"
 }
 `;
 
@@ -523,7 +523,7 @@ exports[`removing a photo clears the figures read from it 4`] = `
 
 exports[`removing the last old photo (nothing recorded) clears the whole report column; re-reading a photo 1`] = `
 ## read again
-Filled Cash from the report. Check each figure against the slip before signing.Show what the reader saw{"cash": 1, "readable": true}
+Filled Coins from the report. Check each figure against the slip before signing.Show what the reader saw{"cash": 1, "readable": true}
 `;
 
 exports[`removing the last old photo (nothing recorded) clears the whole report column; re-reading a photo 2`] = `
@@ -604,7 +604,7 @@ Use null when a tender is not on the report. Give amounts as plain JSON numbers 
 exports[`scan a photo: saved, figures filled (Wholesale), checks against total and date 4`] = `
 ## message
 <div class="msg err" id="scan-msg" style="flex-basis:100%">
-  "Photo saved. Filled Cash, CashGuard, Credit card, Credit card CBM, PayFast card, Shop2Shop from the report. Check each figure against the slip before signing. The report total reads R 9 999,00 but the lines add to R 4 829,96; check for a missed payment type. The report appears to be dated Tue, 27 Oct 2026, not Wed, 28 Oct 2026."
+  "Photo saved. Filled Coins, CashGuard, Credit card, Credit card CBM, PayFast card, Shop2Shop from the report. Check each figure against the slip before signing. The report total reads R 9 999,00 but the lines add to R 4 829,96; check for a missed payment type. The report appears to be dated Tue, 27 Oct 2026, not Wed, 28 Oct 2026."
   <details style="margin-top:6px">
     <summary style="cursor:pointer">"Show what the reader saw"</summary>
     <pre style="white-space:pre-wrap;font-size:.78rem;max-height:240px;overflow:auto;background:var(--bg);padding:8px;border-radius:8px">"\`\`\`json {\\"Cash\\": \\"R 1 234,56\\", \\"cashguard\\": 2000, \\"Credit Card\\": \\"1,480.50\\", \\"CBM\\": 10, \\"payfast\\": \\"99,9\\", \\"eft\\": null, \\"shop2shop\\": 5, \\"snapscan\\": \\"abc\\", \\"total\\": 9999, \\"date\\": \\"2026-10-27\\", \\"readable\\": true} \`\`\`"</pre>
@@ -616,14 +616,14 @@ exports[`scan a photo: saved, figures filled (Wholesale), checks against total a
 ## rows
 <tbody>
   <tr class="bigvar">
-    <td>"Cash"</td>
+    <td>"Coins"</td>
     " "
     <td class="inp">
-      <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1234.56" aria-label="Cash per report" style="background:var(--accent-soft)">
+      <input id="wholesale-cash-report" data-m="cash" data-f="report" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="1234.56" aria-label="Coins per report" style="background:var(--accent-soft)">
     </td>
     " "
     <td class="inp">
-      <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Cash deposited">
+      <input id="wholesale-cash-deposited" data-m="cash" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="Coins deposited">
     </td>
     " "
     <td class="num var-neg" id="v-cash">"−R 1 234,56"</td>

@@ -143,3 +143,13 @@ test("Credit card CBM has its own line but is always left out of the totals", ()
     assert.equal(t.variance, 0, shop);
   }
 });
+
+test("Coins is the cash line in every shop and is always added to the total", () => {
+  for (const shop of ["wholesale", "retail", "citydeep"]) {
+    assert.equal(core.methodLabel(core.METHODS.find(m => m.k === "cash"), shop), "Coins", shop);
+    const d = core.normalize(sheet(DAY, shop, { lines: { cash: ["150.50", "150.50"], card: ["1000", "1000"] } }), DAY, shop);
+    const t = core.totals(d);
+    assert.equal(t.report, 1150.5, shop);
+    assert.equal(t.deposited, 1150.5, shop);
+  }
+});

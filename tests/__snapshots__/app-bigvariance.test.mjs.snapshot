@@ -11,7 +11,7 @@ Are these figures correct?
 exports[`rows more than R1000 out are marked red while typing; exactly R1000 is not 1`] = `
 ## rows
 [
-  "bigvar Cash",
+  "bigvar Coins",
   "- CashGuard",
   "bigvar Credit card",
   "- Credit card CBMHead office invoice paid on the shop machine · not shop sales, not in the total",
