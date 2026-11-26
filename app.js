@@ -1,4 +1,4 @@
-import { firebaseConfig, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=2026-11-23a";
+import { firebaseConfig, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=2026-11-26a";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 import {
   initializeAppCheck,
@@ -62,19 +62,19 @@ import {
   declarationTills,
   blankTill,
   DECL_STATEMENT,
-} from "./cashup-core.js?v=2026-11-23a";
+} from "./cashup-core.js?v=2026-11-26a";
 import {
   explainReaderError,
   parseReaderReply,
   readWithAI,
   readerPrompt,
   readerValues,
-} from "./photo-reader.js?v=2026-11-23a";
+} from "./photo-reader.js?v=2026-11-26a";
 
 /* ---------- constants & helpers ---------- */
 // Version for cache-busting. When releasing, change it everywhere it is written: index.html (twice), the imports
 // above, and the imports in photo-reader.js, report-pdf.js and scripts/daily-check.mjs (search for the value).
-const APP_VERSION = "2026-11-23a";
+const APP_VERSION = "2026-11-26a";
 // Timings and limits (the on-screen texts that mention them, e.g. "7 pm" or "15 minutes", are written out separately)
 const SAVE_DELAY_MS = 700; // save this long after the last change
 const IDLE_LOCK_MS = 15 * 60000; // lock the app after this long without use
@@ -2370,7 +2370,7 @@ function notBankedBody(nb, all, rows, out, later, isAdmin) {
     return `<div class="empty-state">No money was recorded as counted &amp; retained, not banked between ${shortDate(nb.from)} and ${shortDate(nb.to)}.</div>`;
   return `<label style="display:inline-flex;gap:8px;align-items:center;margin:4px 0 10px;cursor:pointer"><input type="checkbox" id="nbhide" ${nb.hide ? "checked" : ""}> Hide amounts already banked</label>
     <div class="tbl-wrap"><table class="stack"><thead><tr><th>Date</th><th>Shop</th><th>Per report<small>CashGuard</small></th><th>In Nedbank<small>Deposited</small></th><th>Not banked<small>Retained / petty cash</small></th><th>Sheet</th><th style="text-align:center">Banked</th></tr></thead>
-      <tbody>${rows.map(r => `<tr class="nbrow${r.done ? " nbdone" : ""}" data-d="${esc(r.date)}" data-shop="${esc(r.shop)}" style="cursor:pointer"><td data-l="Date">${shortDate(r.date)}</td><td data-l="Shop">${DEPTS[r.shop]}${r.kind === "petty" ? `<div class="msg" style="font-size:.75rem">Petty cash${r.note ? " · " + esc(r.note) : ""}</div>` : ""}</td><td data-l="Per report" class="num">${r.kind === "petty" ? "—" : R(r.report)}</td><td data-l="In Nedbank" class="num">${r.kind === "petty" ? "—" : R(r.nedbank)}</td><td data-l="Not banked" class="num"><b>${R(r.retained)}</b></td><td data-l="Sheet">${r.signed ? `<span class="chip signed" title="Signed by ${esc(r.signedBy)}">Signed</span>` : '<span class="chip draft">Not signed</span>'}</td>${bankCell(r, all, isAdmin)}</tr>`).join("") || '<tr><td colspan="7" class="msg">Everything in this period has been banked.</td></tr>'}</tbody>
+      <tbody>${rows.map(r => `<tr class="nbrow${r.done ? " nbdone" : ""}" data-d="${esc(r.date)}" data-shop="${esc(r.shop)}" style="cursor:pointer"><td data-l="Date">${shortDate(r.date)}</td><td data-l="Shop">${DEPTS[r.shop]}${r.kind === "petty" ? `<div class="msg" style="font-size:.75rem">Petty cash${r.note ? " · " + esc(r.note) : ""}</div>` : ""}${r.received ? `<div class="msg" style="font-size:.75rem">${R(r.received)} received by ${esc(r.receivedBy)} — not counted</div>` : ""}</td><td data-l="Per report" class="num">${r.kind === "petty" ? "—" : R(r.report)}</td><td data-l="In Nedbank" class="num">${r.kind === "petty" ? "—" : R(r.nedbank)}</td><td data-l="Not banked" class="num"><b>${R(r.retained)}</b></td><td data-l="Sheet">${r.signed ? `<span class="chip signed" title="Signed by ${esc(r.signedBy)}">Signed</span>` : '<span class="chip draft">Not signed</span>'}</td>${bankCell(r, all, isAdmin)}</tr>`).join("") || '<tr><td colspan="7" class="msg">Everything in this period has been banked.</td></tr>'}</tbody>
       <tfoot>${[
         ["retail", "cg", "Aeroton Retail CashGuard"],
         ["retail", "petty", "Aeroton Retail petty cash"],
@@ -2386,7 +2386,7 @@ function notBankedBody(nb, all, rows, out, later, isAdmin) {
       <tr><td colspan="4">Still not banked · ${all.filter(r => !r.done).length} of ${all.length} line${all.length > 1 ? "s" : ""}</td><td class="num">${R(out)}</td><td colspan="2"></td></tr></tfoot></table></div>
     ${
       (nb.hand || []).length
-        ? `<h3 style="margin:18px 0 6px;font-size:1rem">Cash handed over and signed for</h3><div class="tbl-wrap"><table class="stack"><thead><tr><th>Date</th><th>Amount</th><th>Given by</th><th>Received by</th><th>Signed</th></tr></thead>
+        ? `<h3 style="margin:18px 0 6px;font-size:1rem">Cash handed over and signed for</h3><p class="msg" style="margin:0 0 6px">Cash signed for by Candido is not counted as not banked above.</p><div class="tbl-wrap"><table class="stack"><thead><tr><th>Date</th><th>Amount</th><th>Given by</th><th>Received by</th><th>Signed</th></tr></thead>
       <tbody>${nb.hand.map(h => `<tr><td data-l="Date">${shortDate(h.date)}</td><td class="num" data-l="Amount">${R(num(h.amount))}</td><td data-l="Given by">${esc(h.givenBy)}</td><td data-l="Received by">${esc(h.receivedBy)}</td><td data-l="Signed">${safeImg(h.signature) ? `<img src="${safeImg(h.signature)}" alt="Signature" style="height:34px;background:#fff;border-radius:4px">` : ""}</td></tr>`).join("")}</tbody>
       <tfoot><tr><td>Total handed over</td><td class="num">${R(nb.hand.reduce((a, h) => a + num(h.amount), 0))}</td><td colspan="3"></td></tr></tfoot></table></div>`
         : ""
@@ -2420,7 +2420,7 @@ function notBankedCsv(nb, all, out, later) {
       r.kind === "petty" ? "" : r.report.toFixed(2),
       r.kind === "petty" ? "" : r.nedbank.toFixed(2),
       r.retained.toFixed(2),
-      r.note,
+      [r.note, r.received ? r.received.toFixed(2) + " received by " + r.receivedBy + " (not counted)" : ""].filter(Boolean).join(" · "),
       r.signed ? r.signedBy : "NOT SIGNED",
       r.done ? "Yes" : "No",
       r.done ? r.doneBy : "",
@@ -2567,11 +2567,27 @@ async function setBanked(r, on, cb) {
 }
 // The lines of the Not banked report: per day, CashGuard counted & retained for each retail shop, plus
 // Aeroton Retail petty cash; lines with nothing kept back are left out. ticks: the Banked records by id.
-function notBankedRows(sheets, ticks, from, to) {
-  const line = (n, shop, key, kind, report, nedbank, retained) => {
+// hand: the signed cash handovers (Aeroton Retail to Candido). Cash someone signed for is no longer
+// "not banked": each day's handovers come off that day's Aeroton Retail petty cash first, then its
+// CashGuard retained, and a line that is fully covered drops off the report.
+function notBankedRows(sheets, ticks, from, to, hand) {
+  const left = {}, who = {};
+  (hand || []).forEach(h => {
+    if (!h || h.date < from || h.date > to || (h.shop && h.shop !== "retail")) return;
+    left[h.date] = (left[h.date] || 0) + num(h.amount);
+    const r = String(h.receivedBy || "Candido").trim() || "Candido";
+    (who[h.date] = who[h.date] || new Set()).add(r);
+  });
+  const line = (n, shop, key, kind, report, nedbank, kept) => {
+    let received = 0;
+    if (shop === "retail" && left[n.date] > 0.005 && kept > 0) {
+      received = Math.min(kept, left[n.date]);
+      left[n.date] -= received;
+    }
+    const retained = Math.round((kept - received) * 100) / 100;
     const b = ticks[n.date + "_" + key];
     const ticked = !!(b && b.banked === true);
-    const same = ticked && Math.abs(num(b.amount) - retained) < 0.005;
+    const same = ticked && (Math.abs(num(b.amount) - retained) < 0.005 || Math.abs(num(b.amount) - kept) < 0.005);
     return {
       date: n.date,
       shop,
@@ -2580,6 +2596,8 @@ function notBankedRows(sheets, ticks, from, to) {
       report,
       nedbank,
       retained,
+      received,
+      receivedBy: received ? [...who[n.date]].join(", ") : "",
       signed: n.status === "signed",
       signedBy: n.signedBy || "",
       done: same,
@@ -2592,15 +2610,16 @@ function notBankedRows(sheets, ticks, from, to) {
   const out = [];
   sheets
     .filter(d => d && hasSplit(d.dept) && d.date >= from && d.date <= to)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.dept.localeCompare(b.dept))
     .forEach(d => {
       const n = normalize(d, d.date, d.dept);
       const cg = n.lines.cashguard;
-      out.push(line(n, d.dept, d.dept, "cg", num(cg.report), num(cg.deposited), num(cg.retained)));
       if (d.dept === "retail")
         out.push(line(n, "retail", "retailpetty", "petty", null, null, num(n.lines.petty && n.lines.petty.deposited)));
+      out.push(line(n, d.dept, d.dept, "cg", num(cg.report), num(cg.deposited), num(cg.retained)));
     });
   return out
-    .filter(r => r.retained !== 0)
+    .filter(r => Math.abs(r.retained) >= 0.005)
     .sort((a, b) => a.date.localeCompare(b.date) || a.shop.localeCompare(b.shop) || a.kind.localeCompare(b.kind));
 }
 async function loadNotBanked(from, to) {
@@ -2637,6 +2656,7 @@ async function loadNotBanked(from, to) {
       ticks,
       from,
       to,
+      nb.hand,
     );
   } catch (e) {
     console.error("Not banked:", e);
@@ -2724,7 +2744,7 @@ async function notBankedPdf() {
         y = 20;
       }
       pdf.setFontSize(11);
-      pdf.text("Cash handed over and signed for", 14, y);
+      pdf.text("Cash handed over and signed for (not counted as not banked)", 14, y);
       pdf.setFontSize(9.5);
       hand.forEach(h => {
         y += 9;

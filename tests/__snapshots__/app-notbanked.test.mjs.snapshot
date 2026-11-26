@@ -2,7 +2,7 @@ exports[`Not banked CSV and PDF, and opening a day from the table 1`] = `
 ## csv
 [
   "Not-banked-2026-10-01-to-2026-10-28.csv",
-  "Money not banked - CashGuard (Aeroton Retail and City Deep Retail)\\nFrom,2026-10-01,To,2026-10-28\\n\\nDate,Shop,Type,CashGuard per report,Deposited in Nedbank,Not banked,Details,Signed by,Banked later,Banked ticked by,Ticked at\\n2026-10-17,Aeroton Retail,CashGuard retained,5400.00,4900.00,300.00,,Rita Retail,Yes,Ada Admin,2026-10-28 09:00\\n2026-10-17,Aeroton Retail,Petty cash,,,200.00,R200 cleaning materials,Rita Retail,No,,\\n2026-10-27,City Deep Retail,CashGuard retained,3100.00,3000.00,150.00,,NOT SIGNED,No,,\\n2026-10-27,Aeroton Retail,CashGuard retained,5400.00,4900.00,300.00,,NOT SIGNED,No,,\\n2026-10-27,Aeroton Retail,Petty cash,,,200.00,R200 cleaning materials,NOT SIGNED,No,,\\n2026-10-28,City Deep Retail,CashGuard retained,3100.00,3000.00,150.00,,NOT SIGNED,No,,\\n2026-10-28,Aeroton Retail,CashGuard retained,5400.00,4900.00,300.00,,Rita Retail,No,,\\n2026-10-28,Aeroton Retail,Petty cash,,,200.00,\\"'=1+1, \\"\\"petty\\"\\"\\",Rita Retail,No,,\\n\\nStill not banked,,,,,1500.00\\nBanked later (ticked),,,,,300.00"
+  "Money not banked - CashGuard (Aeroton Retail and City Deep Retail)\\nFrom,2026-10-01,To,2026-10-28\\n\\nDate,Shop,Type,CashGuard per report,Deposited in Nedbank,Not banked,Details,Signed by,Banked later,Banked ticked by,Ticked at\\n2026-10-17,Aeroton Retail,CashGuard retained,5400.00,4900.00,200.00,100.00 received by Candido (not counted),Rita Retail,Yes,Ada Admin,2026-10-28 09:00\\n2026-10-27,City Deep Retail,CashGuard retained,3100.00,3000.00,150.00,,NOT SIGNED,No,,\\n2026-10-27,Aeroton Retail,CashGuard retained,5400.00,4900.00,300.00,,NOT SIGNED,No,,\\n2026-10-27,Aeroton Retail,Petty cash,,,200.00,R200 cleaning materials,NOT SIGNED,No,,\\n2026-10-28,City Deep Retail,CashGuard retained,3100.00,3000.00,150.00,,NOT SIGNED,No,,\\n2026-10-28,Aeroton Retail,CashGuard retained,5400.00,4900.00,300.00,,Rita Retail,No,,\\n2026-10-28,Aeroton Retail,Petty cash,,,79.50,\\"'=1+1, \\"\\"petty\\"\\" · 120.50 received by Candido (not counted)\\",Rita Retail,No,,\\n\\nStill not banked,,,,,1179.50\\nBanked later (ticked),,,,,200.00"
 ]
 `;
 
@@ -10,7 +10,7 @@ exports[`Not banked CSV and PDF, and opening a day from the table 2`] = `
 ## pdf
 [
   "Not-banked-2026-10-01-to-2026-10-28.pdf",
-  "[\\"new\\",{\\"unit\\":\\"mm\\",\\"format\\":\\"a4\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"setFontSize\\",16]\\n[\\"text\\",\\"Money not banked - CashGuard\\",14,18]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"setFontSize\\",10]\\n[\\"setTextColor\\",110]\\n[\\"text\\",\\"Continental Brands  -  Thursday, 1 October 2026 to Wednesday, 28 October 2026\\",14,24]\\n[\\"setTextColor\\",0]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"setFontSize\\",9]\\n[\\"text\\",\\"Date\\",14,34]\\n[\\"text\\",\\"Shop\\",42,34]\\n[\\"text\\",\\"CashGuard\\",104,34,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"In Nedbank\\",130,34,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"Not banked\\",156,34,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"Banked later\\",160,34]\\n[\\"setDrawColor\\",200]\\n[\\"line\\",14,36,196,36]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"setFontSize\\",9.5]\\n[\\"setTextColor\\",120]\\n[\\"text\\",\\"Sat, 17 Oct 2026\\",14,41]\\n[\\"text\\",\\"Aeroton Retail\\",42,41]\\n[\\"text\\",\\"R 5 400,00\\",104,41,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 4 900,00\\",130,41,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 300,00\\",156,41,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"Yes - Ada Admin\\",160,41]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Sat, 17 Oct 2026\\",14,48]\\n[\\"text\\",\\"Aeroton Retail - petty\\",42,48]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 200,00\\",156,48,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,48]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Tue, 27 Oct 2026\\",14,55]\\n[\\"text\\",\\"City Deep Retail\\",42,55]\\n[\\"text\\",\\"R 3 100,00\\",104,55,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 3 000,00\\",130,55,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 150,00\\",156,55,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,55]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Tue, 27 Oct 2026\\",14,62]\\n[\\"text\\",\\"Aeroton Retail\\",42,62]\\n[\\"text\\",\\"R 5 400,00\\",104,62,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 4 900,00\\",130,62,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 300,00\\",156,62,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,62]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Tue, 27 Oct 2026\\",14,69]\\n[\\"text\\",\\"Aeroton Retail - petty\\",42,69]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 200,00\\",156,69,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,69]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Wed, 28 Oct 2026\\",14,76]\\n[\\"text\\",\\"City Deep Retail\\",42,76]\\n[\\"text\\",\\"R 3 100,00\\",104,76,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 3 000,00\\",130,76,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 150,00\\",156,76,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,76]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Wed, 28 Oct 2026\\",14,83]\\n[\\"text\\",\\"Aeroton Retail\\",42,83]\\n[\\"text\\",\\"R 5 400,00\\",104,83,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 4 900,00\\",130,83,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 300,00\\",156,83,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,83]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Wed, 28 Oct 2026\\",14,90]\\n[\\"text\\",\\"Aeroton Retail - petty\\",42,90]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 200,00\\",156,90,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,90]\\n[\\"setTextColor\\",0]\\n[\\"setDrawColor\\",0]\\n[\\"setLineWidth\\",0.5]\\n[\\"line\\",14,94,196,94]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"Banked later (ticked)\\",14,100]\\n[\\"text\\",\\"R 300,00\\",156,100,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"Still not banked\\",14,106]\\n[\\"text\\",\\"R 1 500,00\\",156,106,{\\"align\\":\\"right\\"}]\\n[\\"setFontSize\\",11]\\n[\\"text\\",\\"Cash handed over and signed for\\",14,120]\\n[\\"setFontSize\\",9.5]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"Sat, 17 Oct 2026\\",14,129]\\n[\\"text\\",\\"R 300,00\\",104,129,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"Rita Retail to Candido\\",110,129]\\n[\\"addImage\\",\\"data:image/png;base64,SA==…\\",\\"PNG\\",160,123,30,10,null,\\"FAST\\"]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"Wed, 28 Oct 2026\\",14,138]\\n[\\"text\\",\\"R 120,50\\",104,138,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"Rita Retail to Candido\\",110,138]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"Total handed over\\",14,146]\\n[\\"text\\",\\"R 420,50\\",104,146,{\\"align\\":\\"right\\"}]",
+  "[\\"new\\",{\\"unit\\":\\"mm\\",\\"format\\":\\"a4\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"setFontSize\\",16]\\n[\\"text\\",\\"Money not banked - CashGuard\\",14,18]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"setFontSize\\",10]\\n[\\"setTextColor\\",110]\\n[\\"text\\",\\"Continental Brands  -  Thursday, 1 October 2026 to Wednesday, 28 October 2026\\",14,24]\\n[\\"setTextColor\\",0]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"setFontSize\\",9]\\n[\\"text\\",\\"Date\\",14,34]\\n[\\"text\\",\\"Shop\\",42,34]\\n[\\"text\\",\\"CashGuard\\",104,34,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"In Nedbank\\",130,34,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"Not banked\\",156,34,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"Banked later\\",160,34]\\n[\\"setDrawColor\\",200]\\n[\\"line\\",14,36,196,36]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"setFontSize\\",9.5]\\n[\\"setTextColor\\",120]\\n[\\"text\\",\\"Sat, 17 Oct 2026\\",14,41]\\n[\\"text\\",\\"Aeroton Retail\\",42,41]\\n[\\"text\\",\\"R 5 400,00\\",104,41,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 4 900,00\\",130,41,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 200,00\\",156,41,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"Yes - Ada Admin\\",160,41]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Tue, 27 Oct 2026\\",14,48]\\n[\\"text\\",\\"City Deep Retail\\",42,48]\\n[\\"text\\",\\"R 3 100,00\\",104,48,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 3 000,00\\",130,48,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 150,00\\",156,48,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,48]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Tue, 27 Oct 2026\\",14,55]\\n[\\"text\\",\\"Aeroton Retail\\",42,55]\\n[\\"text\\",\\"R 5 400,00\\",104,55,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 4 900,00\\",130,55,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 300,00\\",156,55,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,55]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Tue, 27 Oct 2026\\",14,62]\\n[\\"text\\",\\"Aeroton Retail - petty\\",42,62]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 200,00\\",156,62,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,62]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Wed, 28 Oct 2026\\",14,69]\\n[\\"text\\",\\"City Deep Retail\\",42,69]\\n[\\"text\\",\\"R 3 100,00\\",104,69,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 3 000,00\\",130,69,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 150,00\\",156,69,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,69]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Wed, 28 Oct 2026\\",14,76]\\n[\\"text\\",\\"Aeroton Retail\\",42,76]\\n[\\"text\\",\\"R 5 400,00\\",104,76,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"R 4 900,00\\",130,76,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 300,00\\",156,76,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,76]\\n[\\"setTextColor\\",0]\\n[\\"text\\",\\"Wed, 28 Oct 2026\\",14,83]\\n[\\"text\\",\\"Aeroton Retail - petty\\",42,83]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"R 79,50\\",156,83,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"No\\",160,83]\\n[\\"setTextColor\\",0]\\n[\\"setDrawColor\\",0]\\n[\\"setLineWidth\\",0.5]\\n[\\"line\\",14,87,196,87]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"Banked later (ticked)\\",14,93]\\n[\\"text\\",\\"R 200,00\\",156,93,{\\"align\\":\\"right\\"}]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"Still not banked\\",14,99]\\n[\\"text\\",\\"R 1 179,50\\",156,99,{\\"align\\":\\"right\\"}]\\n[\\"setFontSize\\",11]\\n[\\"text\\",\\"Cash handed over and signed for (not counted as not banked)\\",14,113]\\n[\\"setFontSize\\",9.5]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"Sat, 17 Oct 2026\\",14,122]\\n[\\"text\\",\\"R 300,00\\",104,122,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"Rita Retail to Candido\\",110,122]\\n[\\"addImage\\",\\"data:image/png;base64,SA==…\\",\\"PNG\\",160,116,30,10,null,\\"FAST\\"]\\n[\\"setFont\\",\\"helvetica\\",\\"normal\\"]\\n[\\"text\\",\\"Wed, 28 Oct 2026\\",14,131]\\n[\\"text\\",\\"R 120,50\\",104,131,{\\"align\\":\\"right\\"}]\\n[\\"text\\",\\"Rita Retail to Candido\\",110,131]\\n[\\"setFont\\",\\"helvetica\\",\\"bold\\"]\\n[\\"text\\",\\"Total handed over\\",14,139]\\n[\\"text\\",\\"R 420,50\\",104,139,{\\"align\\":\\"right\\"}]",
   "PDF downloaded."
 ]
 `;
@@ -43,11 +43,14 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
     <tbody>
       <tr class="nbrow nbdone" data-d="2026-10-17" data-shop="retail" style="cursor:pointer">
         <td data-l="Date">"Sat, 17 Oct 2026"</td>
-        <td data-l="Shop">"Aeroton Retail"</td>
+        <td data-l="Shop">
+          "Aeroton Retail"
+          <div class="msg" style="font-size:.75rem">"R 100,00 received by Candido — not counted"</div>
+        </td>
         <td data-l="Per report" class="num">"R 5 400,00"</td>
         <td data-l="In Nedbank" class="num">"R 4 900,00"</td>
         <td data-l="Not banked" class="num">
-          <b>"R 300,00"</b>
+          <b>"R 200,00"</b>
         </td>
         <td data-l="Sheet">
           <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
@@ -59,24 +62,6 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
             <br>
             "28 Oct, 09:00"
           </div>
-        </td>
-      </tr>
-      <tr class="nbrow" data-d="2026-10-17" data-shop="retail" style="cursor:pointer">
-        <td data-l="Date">"Sat, 17 Oct 2026"</td>
-        <td data-l="Shop">
-          "Aeroton Retail"
-          <div class="msg" style="font-size:.75rem">"Petty cash · R200 cleaning materials"</div>
-        </td>
-        <td data-l="Per report" class="num">"—"</td>
-        <td data-l="In Nedbank" class="num">"—"</td>
-        <td data-l="Not banked" class="num">
-          <b>"R 200,00"</b>
-        </td>
-        <td data-l="Sheet">
-          <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
-        </td>
-        <td class="nbbank" data-l="Banked" style="text-align:center">
-          <input type="checkbox" class="nbtick" data-i="1" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
         </td>
       </tr>
       <tr class="nbrow" data-d="2026-10-27" data-shop="citydeep" style="cursor:pointer">
@@ -91,7 +76,7 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
           <span class="chip draft">"Not signed"</span>
         </td>
         <td class="nbbank" data-l="Banked" style="text-align:center">
-          <input type="checkbox" class="nbtick" data-i="2" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
+          <input type="checkbox" class="nbtick" data-i="1" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
         </td>
       </tr>
       <tr class="nbrow" data-d="2026-10-27" data-shop="retail" style="cursor:pointer">
@@ -106,7 +91,7 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
           <span class="chip draft">"Not signed"</span>
         </td>
         <td class="nbbank" data-l="Banked" style="text-align:center">
-          <input type="checkbox" class="nbtick" data-i="3" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
+          <input type="checkbox" class="nbtick" data-i="2" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
         </td>
       </tr>
       <tr class="nbrow" data-d="2026-10-27" data-shop="retail" style="cursor:pointer">
@@ -124,7 +109,7 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
           <span class="chip draft">"Not signed"</span>
         </td>
         <td class="nbbank" data-l="Banked" style="text-align:center">
-          <input type="checkbox" class="nbtick" data-i="4" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
+          <input type="checkbox" class="nbtick" data-i="3" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
         </td>
       </tr>
       <tr class="nbrow" data-d="2026-10-28" data-shop="citydeep" style="cursor:pointer">
@@ -139,7 +124,7 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
           <span class="chip draft">"Not signed"</span>
         </td>
         <td class="nbbank" data-l="Banked" style="text-align:center">
-          <input type="checkbox" class="nbtick" data-i="5" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
+          <input type="checkbox" class="nbtick" data-i="4" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
           <div class="msg err" style="font-size:.75rem">"Amount changed after it was ticked. Tick again."</div>
         </td>
       </tr>
@@ -155,7 +140,7 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
           <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
         </td>
         <td class="nbbank" data-l="Banked" style="text-align:center">
-          <input type="checkbox" class="nbtick" data-i="6" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
+          <input type="checkbox" class="nbtick" data-i="5" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
         </td>
       </tr>
       <tr class="nbrow" data-d="2026-10-28" data-shop="retail" style="cursor:pointer">
@@ -163,17 +148,18 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
         <td data-l="Shop">
           "Aeroton Retail"
           <div class="msg" style="font-size:.75rem">"Petty cash · R200 cleaning materials"</div>
+          <div class="msg" style="font-size:.75rem">"R 120,50 received by Candido — not counted"</div>
         </td>
         <td data-l="Per report" class="num">"—"</td>
         <td data-l="In Nedbank" class="num">"—"</td>
         <td data-l="Not banked" class="num">
-          <b>"R 200,00"</b>
+          <b>"R 79,50"</b>
         </td>
         <td data-l="Sheet">
           <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
         </td>
         <td class="nbbank" data-l="Banked" style="text-align:center">
-          <input type="checkbox" class="nbtick" data-i="7" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
+          <input type="checkbox" class="nbtick" data-i="6" disabled aria-label="Banked" style="width:20px;height:20px;cursor:default">
         </td>
       </tr>
     </tbody>
@@ -186,7 +172,7 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
       </tr>
       <tr>
         <td colspan="4" style="font-weight:400">"Aeroton Retail petty cash still not banked"</td>
-        <td class="num">"R 600,00"</td>
+        <td class="num">"R 279,50"</td>
         <td colspan="2"></td>
       </tr>
       <tr>
@@ -197,13 +183,13 @@ exports[`manager sees the report but cannot tick; invalid dates; empty period 1`
       " "
       <tr>
         <td colspan="4" style="font-weight:400">"Banked later (ticked)"</td>
-        <td class="num" style="font-weight:400">"R 300,00"</td>
+        <td class="num" style="font-weight:400">"R 200,00"</td>
         <td colspan="2"></td>
       </tr>
       " "
       <tr>
-        <td colspan="4">"Still not banked · 7 of 8 lines"</td>
-        <td class="num">"R 1 500,00"</td>
+        <td colspan="4">"Still not banked · 6 of 7 lines"</td>
+        <td class="num">"R 1 179,50"</td>
         <td colspan="2"></td>
       </tr>
     </tfoot>
@@ -280,7 +266,7 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
         <div class="eyebrow">"CashGuard · Aeroton Retail and City Deep Retail"</div>
         <h2>"Money not banked"</h2>
       </div>
-      <span class="chip draft">"Still not banked R 1 500,00"</span>
+      <span class="chip draft">"Still not banked R 1 179,50"</span>
     </div>
     " "
     <div class="sheet-body">
@@ -338,11 +324,14 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
           <tbody>
             <tr class="nbrow nbdone" data-d="2026-10-17" data-shop="retail" style="cursor:pointer">
               <td data-l="Date">"Sat, 17 Oct 2026"</td>
-              <td data-l="Shop">"Aeroton Retail"</td>
+              <td data-l="Shop">
+                "Aeroton Retail"
+                <div class="msg" style="font-size:.75rem">"R 100,00 received by Candido — not counted"</div>
+              </td>
               <td data-l="Per report" class="num">"R 5 400,00"</td>
               <td data-l="In Nedbank" class="num">"R 4 900,00"</td>
               <td data-l="Not banked" class="num">
-                <b>"R 300,00"</b>
+                <b>"R 200,00"</b>
               </td>
               <td data-l="Sheet">
                 <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
@@ -354,24 +343,6 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
                   <br>
                   "28 Oct, 09:00"
                 </div>
-              </td>
-            </tr>
-            <tr class="nbrow" data-d="2026-10-17" data-shop="retail" style="cursor:pointer">
-              <td data-l="Date">"Sat, 17 Oct 2026"</td>
-              <td data-l="Shop">
-                "Aeroton Retail"
-                <div class="msg" style="font-size:.75rem">"Petty cash · R200 cleaning materials"</div>
-              </td>
-              <td data-l="Per report" class="num">"—"</td>
-              <td data-l="In Nedbank" class="num">"—"</td>
-              <td data-l="Not banked" class="num">
-                <b>"R 200,00"</b>
-              </td>
-              <td data-l="Sheet">
-                <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
-              </td>
-              <td class="nbbank" data-l="Banked" style="text-align:center">
-                <input type="checkbox" class="nbtick" data-i="1" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
               </td>
             </tr>
             <tr class="nbrow" data-d="2026-10-27" data-shop="citydeep" style="cursor:pointer">
@@ -386,7 +357,7 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
                 <span class="chip draft">"Not signed"</span>
               </td>
               <td class="nbbank" data-l="Banked" style="text-align:center">
-                <input type="checkbox" class="nbtick" data-i="2" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+                <input type="checkbox" class="nbtick" data-i="1" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
               </td>
             </tr>
             <tr class="nbrow" data-d="2026-10-27" data-shop="retail" style="cursor:pointer">
@@ -401,7 +372,7 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
                 <span class="chip draft">"Not signed"</span>
               </td>
               <td class="nbbank" data-l="Banked" style="text-align:center">
-                <input type="checkbox" class="nbtick" data-i="3" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+                <input type="checkbox" class="nbtick" data-i="2" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
               </td>
             </tr>
             <tr class="nbrow" data-d="2026-10-27" data-shop="retail" style="cursor:pointer">
@@ -419,7 +390,7 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
                 <span class="chip draft">"Not signed"</span>
               </td>
               <td class="nbbank" data-l="Banked" style="text-align:center">
-                <input type="checkbox" class="nbtick" data-i="4" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+                <input type="checkbox" class="nbtick" data-i="3" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
               </td>
             </tr>
             <tr class="nbrow" data-d="2026-10-28" data-shop="citydeep" style="cursor:pointer">
@@ -434,7 +405,7 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
                 <span class="chip draft">"Not signed"</span>
               </td>
               <td class="nbbank" data-l="Banked" style="text-align:center">
-                <input type="checkbox" class="nbtick" data-i="5" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+                <input type="checkbox" class="nbtick" data-i="4" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
                 <div class="msg err" style="font-size:.75rem">"Amount changed after it was ticked. Tick again."</div>
               </td>
             </tr>
@@ -450,7 +421,7 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
                 <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
               </td>
               <td class="nbbank" data-l="Banked" style="text-align:center">
-                <input type="checkbox" class="nbtick" data-i="6" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+                <input type="checkbox" class="nbtick" data-i="5" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
               </td>
             </tr>
             <tr class="nbrow" data-d="2026-10-28" data-shop="retail" style="cursor:pointer">
@@ -458,17 +429,18 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
               <td data-l="Shop">
                 "Aeroton Retail"
                 <div class="msg" style="font-size:.75rem">"Petty cash · R200 cleaning materials"</div>
+                <div class="msg" style="font-size:.75rem">"R 120,50 received by Candido — not counted"</div>
               </td>
               <td data-l="Per report" class="num">"—"</td>
               <td data-l="In Nedbank" class="num">"—"</td>
               <td data-l="Not banked" class="num">
-                <b>"R 200,00"</b>
+                <b>"R 79,50"</b>
               </td>
               <td data-l="Sheet">
                 <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
               </td>
               <td class="nbbank" data-l="Banked" style="text-align:center">
-                <input type="checkbox" class="nbtick" data-i="7" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+                <input type="checkbox" class="nbtick" data-i="6" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
               </td>
             </tr>
           </tbody>
@@ -481,7 +453,7 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
             </tr>
             <tr>
               <td colspan="4" style="font-weight:400">"Aeroton Retail petty cash still not banked"</td>
-              <td class="num">"R 600,00"</td>
+              <td class="num">"R 279,50"</td>
               <td colspan="2"></td>
             </tr>
             <tr>
@@ -492,13 +464,13 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
             " "
             <tr>
               <td colspan="4" style="font-weight:400">"Banked later (ticked)"</td>
-              <td class="num" style="font-weight:400">"R 300,00"</td>
+              <td class="num" style="font-weight:400">"R 200,00"</td>
               <td colspan="2"></td>
             </tr>
             " "
             <tr>
-              <td colspan="4">"Still not banked · 7 of 8 lines"</td>
-              <td class="num">"R 1 500,00"</td>
+              <td colspan="4">"Still not banked · 6 of 7 lines"</td>
+              <td class="num">"R 1 179,50"</td>
               <td colspan="2"></td>
             </tr>
           </tfoot>
@@ -506,6 +478,7 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
       </div>
       " "
       <h3 style="margin:18px 0 6px;font-size:1rem">"Cash handed over and signed for"</h3>
+      <p class="msg" style="margin:0 0 6px">"Cash signed for by Candido is not counted as not banked above."</p>
       <div class="tbl-wrap">
         <table class="stack">
           <thead>
@@ -561,24 +534,6 @@ exports[`report for a date range, hide banked, tick and untick 2`] = `
 exports[`report for a date range, hide banked, tick and untick 3`] = `
 ## banked hidden
 <tbody>
-  <tr class="nbrow" data-d="2026-10-17" data-shop="retail" style="cursor:pointer">
-    <td data-l="Date">"Sat, 17 Oct 2026"</td>
-    <td data-l="Shop">
-      "Aeroton Retail"
-      <div class="msg" style="font-size:.75rem">"Petty cash · R200 cleaning materials"</div>
-    </td>
-    <td data-l="Per report" class="num">"—"</td>
-    <td data-l="In Nedbank" class="num">"—"</td>
-    <td data-l="Not banked" class="num">
-      <b>"R 200,00"</b>
-    </td>
-    <td data-l="Sheet">
-      <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
-    </td>
-    <td class="nbbank" data-l="Banked" style="text-align:center">
-      <input type="checkbox" class="nbtick" data-i="1" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
-    </td>
-  </tr>
   <tr class="nbrow" data-d="2026-10-27" data-shop="citydeep" style="cursor:pointer">
     <td data-l="Date">"Tue, 27 Oct 2026"</td>
     <td data-l="Shop">"City Deep Retail"</td>
@@ -591,7 +546,7 @@ exports[`report for a date range, hide banked, tick and untick 3`] = `
       <span class="chip draft">"Not signed"</span>
     </td>
     <td class="nbbank" data-l="Banked" style="text-align:center">
-      <input type="checkbox" class="nbtick" data-i="2" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+      <input type="checkbox" class="nbtick" data-i="1" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
     </td>
   </tr>
   <tr class="nbrow" data-d="2026-10-27" data-shop="retail" style="cursor:pointer">
@@ -606,7 +561,7 @@ exports[`report for a date range, hide banked, tick and untick 3`] = `
       <span class="chip draft">"Not signed"</span>
     </td>
     <td class="nbbank" data-l="Banked" style="text-align:center">
-      <input type="checkbox" class="nbtick" data-i="3" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+      <input type="checkbox" class="nbtick" data-i="2" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
     </td>
   </tr>
   <tr class="nbrow" data-d="2026-10-27" data-shop="retail" style="cursor:pointer">
@@ -624,7 +579,7 @@ exports[`report for a date range, hide banked, tick and untick 3`] = `
       <span class="chip draft">"Not signed"</span>
     </td>
     <td class="nbbank" data-l="Banked" style="text-align:center">
-      <input type="checkbox" class="nbtick" data-i="4" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+      <input type="checkbox" class="nbtick" data-i="3" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
     </td>
   </tr>
   <tr class="nbrow" data-d="2026-10-28" data-shop="citydeep" style="cursor:pointer">
@@ -639,7 +594,7 @@ exports[`report for a date range, hide banked, tick and untick 3`] = `
       <span class="chip draft">"Not signed"</span>
     </td>
     <td class="nbbank" data-l="Banked" style="text-align:center">
-      <input type="checkbox" class="nbtick" data-i="5" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+      <input type="checkbox" class="nbtick" data-i="4" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
       <div class="msg err" style="font-size:.75rem">"Amount changed after it was ticked. Tick again."</div>
     </td>
   </tr>
@@ -655,7 +610,7 @@ exports[`report for a date range, hide banked, tick and untick 3`] = `
       <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
     </td>
     <td class="nbbank" data-l="Banked" style="text-align:center">
-      <input type="checkbox" class="nbtick" data-i="6" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+      <input type="checkbox" class="nbtick" data-i="5" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
     </td>
   </tr>
   <tr class="nbrow" data-d="2026-10-28" data-shop="retail" style="cursor:pointer">
@@ -663,17 +618,18 @@ exports[`report for a date range, hide banked, tick and untick 3`] = `
     <td data-l="Shop">
       "Aeroton Retail"
       <div class="msg" style="font-size:.75rem">"Petty cash · R200 cleaning materials"</div>
+      <div class="msg" style="font-size:.75rem">"R 120,50 received by Candido — not counted"</div>
     </td>
     <td data-l="Per report" class="num">"—"</td>
     <td data-l="In Nedbank" class="num">"—"</td>
     <td data-l="Not banked" class="num">
-      <b>"R 200,00"</b>
+      <b>"R 79,50"</b>
     </td>
     <td data-l="Sheet">
       <span class="chip signed" title="Signed by Rita Retail">"Signed"</span>
     </td>
     <td class="nbbank" data-l="Banked" style="text-align:center">
-      <input type="checkbox" class="nbtick" data-i="7" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
+      <input type="checkbox" class="nbtick" data-i="6" aria-label="Banked" style="width:20px;height:20px;cursor:pointer">
     </td>
   </tr>
 </tbody>
@@ -688,7 +644,7 @@ exports[`report for a date range, hide banked, tick and untick 4`] = `
     "data": {
       "date": "2026-10-28",
       "shop": "retailpetty",
-      "amount": 200,
+      "amount": 79.5,
       "banked": true,
       "by": "Ada Admin",
       "at": "<serverTimestamp>",
@@ -700,14 +656,14 @@ exports[`report for a date range, hide banked, tick and untick 4`] = `
 
 exports[`report for a date range, hide banked, tick and untick 5`] = `
 ## tick message
-Marked as banked: Aeroton Retail petty cash Wed, 28 Oct 2026 R 200,00.
+Marked as banked: Aeroton Retail petty cash Wed, 28 Oct 2026 R 79,50.
 `;
 
 exports[`report for a date range, hide banked, tick and untick 6`] = `
 ## untick cancelled
 {
   "confirm": [
-    "Untick Banked for Aeroton Retail on Sat, 17 Oct 2026?\\n\\nR 300,00 will show as not banked again."
+    "Untick Banked for Aeroton Retail on Sat, 17 Oct 2026?\\n\\nR 200,00 will show as not banked again."
   ],
   "writes": [],
   "checked": true
@@ -723,7 +679,7 @@ exports[`report for a date range, hide banked, tick and untick 7`] = `
     "data": {
       "date": "2026-10-17",
       "shop": "retail",
-      "amount": 300,
+      "amount": 200,
       "banked": false,
       "by": "Ada Admin",
       "at": "<serverTimestamp>",

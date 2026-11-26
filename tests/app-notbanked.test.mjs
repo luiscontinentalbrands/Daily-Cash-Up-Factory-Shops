@@ -94,3 +94,16 @@ test("report load errors", async t => {
   await app.submit("#nbform");
   snap(t, app.html(".sheet-body"), "failed");
 });
+
+test("cash signed for by Candido is not counted as not banked", async t => {
+  const app = await boot(t, { me: "u-admin", docs: docs(), now: `${DAY}T12:00:00+02:00` });
+  await app.tab("notbanked");
+  await app.type("#nbfrom", PRE);
+  await app.type("#nbto", PRE);
+  await app.submit("#nbform");
+  const body = app.text("tbody");
+  // PRE: petty 200 and CashGuard retained 300 on Aeroton Retail; Candido signed for 300
+  assert.ok(!/Petty cash/.test(body), "petty cash fully covered by the handover drops off");
+  assert.match(body, /R 100,00 received by Candido/);
+  assert.match(body, /R 200,00SignedAda Admin/);
+});
