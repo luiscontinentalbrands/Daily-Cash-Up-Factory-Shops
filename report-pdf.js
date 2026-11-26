@@ -3,7 +3,7 @@
 // Usage: buildReportPdf(jsPDF, {date, niceDate, W, Rt, M, C, status, photos, handovers})  ->  jsPDF document
 //   W / Rt / M: the Wholesale, Aeroton Retail and Manager sheets; C: City Deep Retail (omit before City Deep started)
 //   photos: [{dept, data (jpeg data URL), by, takenAt}] (optional, removed photos already filtered out)
-import { PAYMENT_METHODS, R as rand, RV as randVariance, countedTotal, inTotal, declarationProblem, declarationSummary, hasSplit, methodLabel, methodsFor, num } from "./cashup-core.js?v=2026-11-26a";
+import { PAYMENT_METHODS, R as rand, RV as randVariance, countedTotal, inTotal, declarationProblem, declarationSummary, hasSplit, methodLabel, methodsFor, num } from "./cashup-core.js?v=2026-11-26b";
 
 // standard PDF fonts have no special spaces or minus signs: keep to plain characters
 const plain = s => String(s ?? "").replace(/[   ]/g, " ").replace(/−/g, "-").replace(/[^\x20-\x7e\xa0-\xff]/g, "");
@@ -91,7 +91,7 @@ export function buildReportPdf(jsPDF, d) {
   if (C) { const fv = (tot[0][1] + tot[1][1]) - (tot[0][0] + tot[1][0]), cv = tot[2][1] - tot[2][0];
     row("Variance by shop", `Aeroton ${RV(fv)}    City Deep Retail ${RV(cv)}    All shops ${RV(gv)}`); }
   row("Cashed up by", shops.map(([l, doc]) => `${l}: ${doc?.cashier || "-"}`).join("    "));
-  shops.filter(([, , s]) => hasSplit(s)).forEach(([l, doc]) =>
+  shops.filter(([, doc, s]) => hasSplit(s, doc)).forEach(([l, doc]) =>
     row(l + " CashGuard", `Deposited in Nedbank ${R(line(doc, "cashguard", "deposited"))}    Counted & retained, not banked ${R(line(doc, "cashguard", "retained"))}`));
   if (line(Rt, "petty", "deposited") || Rt?.pettyNotes) row("Aeroton Retail petty cash", `${R(line(Rt, "petty", "deposited"))} not banked${Rt?.pettyNotes ? "  -  " + Rt.pettyNotes : ""}`);
   (d.handovers || []).forEach(h => row("Cash handed over", `${R(h.amount)} from ${h.givenBy || "-"} to ${h.receivedBy || "-"} (signed)${h.at ? "  -  " + when(h.at) : ""}`));

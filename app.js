@@ -1,4 +1,4 @@
-import { firebaseConfig, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=2026-11-26a";
+import { firebaseConfig, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=2026-11-26b";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 import {
   initializeAppCheck,
@@ -62,19 +62,19 @@ import {
   declarationTills,
   blankTill,
   DECL_STATEMENT,
-} from "./cashup-core.js?v=2026-11-26a";
+} from "./cashup-core.js?v=2026-11-26b";
 import {
   explainReaderError,
   parseReaderReply,
   readWithAI,
   readerPrompt,
   readerValues,
-} from "./photo-reader.js?v=2026-11-26a";
+} from "./photo-reader.js?v=2026-11-26b";
 
 /* ---------- constants & helpers ---------- */
 // Version for cache-busting. When releasing, change it everywhere it is written: index.html (twice), the imports
 // above, and the imports in photo-reader.js, report-pdf.js and scripts/daily-check.mjs (search for the value).
-const APP_VERSION = "2026-11-26a";
+const APP_VERSION = "2026-11-26b";
 // Timings and limits (the on-screen texts that mention them, e.g. "7 pm" or "15 minutes", are written out separately)
 const SAVE_DELAY_MS = 700; // save this long after the last change
 const IDLE_LOCK_MS = 15 * 60000; // lock the app after this long without use
@@ -874,7 +874,7 @@ function sheetRow(dept, m, doc, dis) {
   const inA = `inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" ${dis}`;
   const v = countedTotal(doc, m.k) - num(ln.report),
     big = isBigVariance(v);
-  if (m.k === "cashguard" && hasSplit(dept))
+  if (m.k === "cashguard" && hasSplit(dept, doc))
     return `<tr class="cg${big ? " bigvar" : ""}"><td>${m.l}</td>
       <td class="inp"><input id="${dept}-cashguard-report" data-m="cashguard" data-f="report" ${inA} value="${esc(ln.report)}" aria-label="CashGuard per report"></td>
       <td class="inp"><label class="sub" for="${dept}-cashguard-deposited">Deposited in Nedbank</label><input id="${dept}-cashguard-deposited" data-m="cashguard" data-f="deposited" ${inA} value="${esc(ln.deposited)}" aria-label="CashGuard deposited in Nedbank">
@@ -943,7 +943,7 @@ function renderDept(dept) {
         <thead><tr><th>Payment type</th><th>Per report<small>Till / Z-report</small></th><th>Deposited<small>Actual counted</small></th><th>Variance<small>Deposited − report</small></th></tr></thead>
         <tbody>${rows}</tbody>
         <tfoot><tr><td>Total${methodsFor(dept).some(m => m.k === "cardcbm") ? '<div class="msg" style="font-size:.72rem;font-weight:400;font-family:var(--body)">Real shop sales: Credit card CBM (head office) not included</div>' : ""}</td><td class="num" id="t-report">${R(t.report)}</td><td class="num" id="t-dep">${R(t.deposited)}</td><td class="num ${vcls(t.variance)}" id="t-var">${RV(t.variance)}</td></tr>
-        ${hasSplit(dept) ? `<tr class="cgnote"><td colspan="4" id="t-cg">${cgNote(t)}</td></tr>` : ""}</tfoot>
+        ${hasSplit(dept, doc) ? `<tr class="cgnote"><td colspan="4" id="t-cg">${cgNote(t)}</td></tr>` : ""}</tfoot>
       </table></div>
       <div class="dmg">
         <div class="field"><label for="${dept}-damaged">Damaged bank notes &amp; coins (R)</label><input id="${dept}-damaged" class="num" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value="${esc(doc.damaged)}" ${dis} style="text-align:right"></div>
@@ -1643,7 +1643,7 @@ function endOfDayCsv(shops, M, info) {
     );
     if (d === "retail")
       lines.push(["Aeroton Retail petty cash (not banked)", t.petty.toFixed(2), doc.pettyNotes || ""]);
-    if (hasSplit(d))
+    if (hasSplit(d, doc))
       lines.push(
         [DEPTS[d] + " CashGuard deposited in Nedbank", num(doc.lines.cashguard.deposited).toFixed(2)],
         [DEPTS[d] + " CashGuard counted & retained, not banked", t.retained.toFixed(2)],
@@ -1694,7 +1694,7 @@ function renderCombined() {
     .filter(([, d]) => d.notes)
     .map(([d, doc]) => `<b>${DEPTS[d]}:</b> ${esc(doc.notes)}`)
     .join("\n");
-  const splitShops = shops.filter(([d]) => hasSplit(d));
+  const splitShops = shops.filter(([d, doc]) => hasSplit(d, doc));
   main.innerHTML = `
   <div class="banner ${bannerCls}">${bannerText}</div>
   <div class="eyebrow" style="margin:4px 0 8px">${showCD ? "All shops together · Aeroton (Wholesale + Aeroton Retail) and City Deep Retail" : "Aeroton · Wholesale + Aeroton Retail"}</div>
@@ -2396,7 +2396,7 @@ function notBankedBody(nb, all, rows, out, later, isAdmin) {
 // The Not banked report as a CSV file
 function notBankedCsv(nb, all, out, later) {
   const lines = [
-    ["Money not banked - CashGuard (Aeroton Retail and City Deep Retail)"],
+    ["Money not banked - Aeroton Retail (CashGuard retained and petty cash)"],
     ["From", nb.from, "To", nb.to],
     [],
     [
@@ -2449,7 +2449,7 @@ function renderNotBanked() {
     later = all.filter(r => r.done).reduce((a, r) => a + r.retained, 0);
   const table = notBankedBody(nb, all, rows, out, later, isAdmin);
   main.innerHTML = `<section class="sheet">
-    <div class="sheet-head"><div><div class="eyebrow">CashGuard · Aeroton Retail and City Deep Retail</div><h2>Money not banked</h2></div>${nb.rows && all.length ? `<span class="chip ${out ? "draft" : "signed"}">Still not banked ${R(out)}</span>` : ""}</div>
+    <div class="sheet-head"><div><div class="eyebrow">CashGuard · Aeroton Retail</div><h2>Money not banked</h2></div>${nb.rows && all.length ? `<span class="chip ${out ? "draft" : "signed"}">Still not banked ${R(out)}</span>` : ""}</div>
     <div class="sheet-body">
       <div class="msg">Cash counted from the CashGuard and kept back, not deposited in Nedbank, and Aeroton Retail petty cash, for each day in the period. When the money is banked, the administrator ticks <b>Banked</b> and it is taken off the total.</div>
       <form id="nbform" class="fields" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end" novalidate>
@@ -2609,7 +2609,7 @@ function notBankedRows(sheets, ticks, from, to, hand) {
   };
   const out = [];
   sheets
-    .filter(d => d && hasSplit(d.dept) && d.date >= from && d.date <= to)
+    .filter(d => d && hasSplit(d.dept, d) && d.date >= from && d.date <= to)
     .sort((a, b) => a.date.localeCompare(b.date) || a.dept.localeCompare(b.dept))
     .forEach(d => {
       const n = normalize(d, d.date, d.dept);

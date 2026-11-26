@@ -32,7 +32,12 @@ export const SHEETS = ["wholesale", "retail", "citydeep"];
 // The stored sheets of one day, one per shop plus the manager's sign-off; null until loaded
 export const noSheets = () => ({ wholesale: null, retail: null, manager: null, citydeep: null });
 export const isMgr = d => d === "manager";
-export const hasSplit = d => d === "retail" || d === "citydeep"; // CashGuard: Nedbank + counted & retained, not banked
+// CashGuard split into deposited in Nedbank + counted & retained, not banked: only Aeroton Retail keeps cash back.
+// Wholesale and City Deep Retail bank everything. City Deep sheets saved while it still had the box keep the amount
+// they recorded (pass the sheet as doc), so old totals and the Not banked report do not change.
+export const hasSplit = (d, doc) =>
+  d === "retail" ||
+  (d === "citydeep" && !!doc && !!doc.lines && !!doc.lines.cashguard && num(doc.lines.cashguard.retained) !== 0);
 // The two retail shops (Aeroton Retail, City Deep Retail): cash is coins, no EFT line (EFT slips are credit card payments), no Shop2Shop
 export const isRetail = d => d === "retail" || d === "citydeep";
 export const methodsFor = dept =>
@@ -157,7 +162,7 @@ export function countedTotal(doc, k) {
   const lines = (doc && doc.lines) || {};
   const amount = (key, f) => num(lines[key] && lines[key][f]);
   let c = amount(k, "deposited");
-  if (k === "cashguard" && hasSplit(doc && doc.dept)) c += amount("cashguard", "retained");
+  if (k === "cashguard" && hasSplit(doc && doc.dept, doc)) c += amount("cashguard", "retained");
   if (k === "cashguard" && doc && doc.dept === "retail") c -= amount("petty", "deposited");
   return c;
 }
@@ -199,7 +204,7 @@ export function normalize(raw, date, dept) {
       (raw.lines || {})[m.k] || {},
     );
   });
-  if (!hasSplit(dept)) o.lines.cashguard.retained = ""; // the "retained, not banked" amount is only on Retail and City Deep
+  if (!hasSplit(dept, raw)) o.lines.cashguard.retained = ""; // the "retained, not banked" amount is only on Aeroton Retail
   // The retail shops have no Shop2Shop line, and their EFT slips are card-machine payments: sheets saved before
   // that rule still have EFT figures, which are added to Credit card here.
   if (isRetail(dept)) {

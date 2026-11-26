@@ -153,3 +153,14 @@ test("Coins is the cash line in every shop and is always added to the total", ()
     assert.equal(t.deposited, 1150.5, shop);
   }
 });
+
+test("only Aeroton Retail keeps cash back; old City Deep sheets keep what they recorded", () => {
+  const { hasSplit, normalize, countedTotal } = core;
+  const cg = retained => ({ dept: "citydeep", lines: { cashguard: { report: "1000", deposited: "900", retained } } });
+  assert.equal(hasSplit("retail"), true);
+  assert.equal(hasSplit("wholesale", { dept: "wholesale", lines: { cashguard: { retained: "50" } } }), false);
+  assert.equal(hasSplit("citydeep", cg("")), false);
+  assert.equal(normalize(cg(""), "2026-11-27", "citydeep").lines.cashguard.retained, "");
+  assert.equal(hasSplit("citydeep", cg("100")), true);
+  assert.equal(countedTotal(normalize(cg("100"), "2026-11-20", "citydeep"), "cashguard"), 1000);
+});

@@ -1581,7 +1581,7 @@ exports[`empty sheets, as their own cashier/manager 3`] = `
               " "
               <td class="num var-zero" id="v-cash">"R 0,00"</td>
             </tr>
-            <tr class="cg">
+            <tr>
               <td>"CashGuard"</td>
               " "
               <td class="inp">
@@ -1589,11 +1589,7 @@ exports[`empty sheets, as their own cashier/manager 3`] = `
               </td>
               " "
               <td class="inp">
-                <label class="sub" for="citydeep-cashguard-deposited">"Deposited in Nedbank"</label>
-                <input id="citydeep-cashguard-deposited" data-m="cashguard" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="CashGuard deposited in Nedbank">
-                " "
-                <label class="sub" for="citydeep-cashguard-retained">"Counted & retained, not banked"</label>
-                <input id="citydeep-cashguard-retained" data-m="cashguard" data-f="retained" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="CashGuard counted and retained, not banked">
+                <input id="citydeep-cashguard-deposited" data-m="cashguard" data-f="deposited" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="0.00" value aria-label="CashGuard deposited">
               </td>
               " "
               <td class="num var-zero" id="v-cashguard">"R 0,00"</td>
@@ -1634,9 +1630,6 @@ exports[`empty sheets, as their own cashier/manager 3`] = `
               <td class="num var-zero" id="t-var">"R 0,00"</td>
             </tr>
             " "
-            <tr class="cgnote">
-              <td colspan="4" id="t-cg">"Nothing kept back: everything counted was banked."</td>
-            </tr>
           </tfoot>
           " "
         </table>
