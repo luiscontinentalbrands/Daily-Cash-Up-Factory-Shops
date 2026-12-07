@@ -1,6 +1,6 @@
 // Daily cash up check, run by GitHub Actions (see .github/workflows/cashup-daily-check.yml).
-//   node daily-check.mjs seven   → 19:05: alert Ulla if a signature is missing, send Martie the report
-//   node daily-check.mjs nine    → 21:00: if the day was incomplete at 7 pm, send Martie the final report
+//   node daily-check.mjs seven   → 20:05: alert Ulla if a signature is missing, send Martie the report
+//   node daily-check.mjs nine    → 21:00: if the day was incomplete at 8 pm, send Martie the final report
 //                                  once it is complete, otherwise remind Ulla it is still missing.
 //   node daily-check.mjs bigvar  → every 15 minutes (cashup-big-variance.yml): email Ulla and Luis once for each
 //                                  shop sheet signed with a payment type more than R1000 out.
@@ -11,7 +11,7 @@ import nodemailer from "nodemailer";
 import { jsPDF } from "jspdf";
 import { buildReportPdf, reportFileName } from "../report-pdf.js";
 // the same address report-pdf.js uses, so Node loads the shared rules once
-import { BIG_VARIANCE, CD_START, DEPTS, PAYMENT_METHODS, R, RV, bigVariances, countedTotal, inTotal, declarationProblem, declarationSummary, esc, hasSplit, methodLabel, methodsFor, normalize, num } from "../cashup-core.js?v=2026-11-26b";
+import { BIG_VARIANCE, CD_START, DEADLINE_HOUR, DEPTS, PAYMENT_METHODS, R, RV, bigVariances, countedTotal, inTotal, declarationProblem, declarationSummary, esc, hasSplit, methodLabel, methodsFor, normalize, num } from "../cashup-core.js?v=2026-12-07a";
 
 const MODE = (process.argv[2] || "seven").toLowerCase();
 const TZ = "Africa/Johannesburg";
@@ -46,7 +46,7 @@ const hourSAST = Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "
 const today = hourSAST < 6 ? ymd(new Date(Date.now() - 12 * 3600 * 1000)) : ymd(new Date());
 const DATE = process.env.CASHUP_DATE || today;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE)) { console.error("Date must be YYYY-MM-DD."); process.exit(1); }
-const DEADLINE = new Date(`${DATE}T19:00:00+02:00`);
+const DEADLINE = new Date(`${DATE}T${String(DEADLINE_HOUR).padStart(2, "0")}:00:00+02:00`);
 const [Y, M, D] = DATE.split("-").map(Number);
 const dayName = new Date(Date.UTC(Y, M - 1, D, 12)).toLocaleDateString("en-ZA", { timeZone: "UTC", weekday: "short" });
 const niceDate = new Date(Date.UTC(Y, M - 1, D, 12)).toLocaleDateString("en-ZA", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" });
@@ -69,7 +69,7 @@ const [W, Rt, Mg, Cd0, Cm0] = snaps.map((s, i) => (s.exists ? normalize(s.data()
 const withCD = DATE >= CD_START || !!Cd0;
 const Cd = withCD ? Cd0 : null, Cm = withCD ? Cm0 : null;
 const signedNow = d => !!d && d.status === "signed";
-// The 7 pm check judges the day as it stood at 19:00, even if GitHub starts the job late.
+// The 8 pm check judges the day as it stood at the deadline, even if GitHub starts the job late.
 const signedByDeadline = d => signedNow(d) && (signedTime(d)?.getTime() ?? Infinity) <= DEADLINE.getTime();
 const signed = MODE === "seven" ? signedByDeadline : signedNow;
 const missing = [];
@@ -139,7 +139,7 @@ function alertHtml(lead) {
   <p>${lead}</p>
   <p><b>Missing signature${missing.length > 1 ? "s" : ""}:</b> ${missing.join(", ")}</p>
   ${done ? `<p><b>Already signed:</b></p><ul>${done}</ul>` : "<p>Nothing has been signed yet.</p>"}
-  <p style="color:#7a7268">The cash up must be completed and signed by Wholesale, Aeroton Retail${withCD ? ", City Deep Retail" : ""} and the Manager by 7 pm every trading day (Monday to Saturday).</p></div>`;
+  <p style="color:#7a7268">The cash up must be completed and signed by Wholesale, Aeroton Retail${withCD ? ", City Deep Retail" : ""} and the Manager by 8 pm every trading day (Monday to Saturday).</p></div>`;
 }
 // A shop sheet signed with payment types more than R1000 out (big: from bigVariances)
 function bigVarianceHtml(dept, doc, big) {
@@ -177,32 +177,32 @@ async function send(to, subject, html, pdfStatus) {
 const now = new Date().toISOString();
 if (MODE === "seven") {
   if (!complete) {
-    await send(ALERT_TO, `Cash up signatures missing – ${niceDate}`, alertHtml(`The factory shop cash up for <b>${esc(niceDate)}</b> was not fully signed by the 7 pm deadline.`));
+    await send(ALERT_TO, `Cash up signatures missing – ${niceDate}`, alertHtml(`The factory shop cash up for <b>${esc(niceDate)}</b> was not fully signed by the 8 pm deadline.`));
   }
   if (nothing) {
-    await send(REPORT_TO, `INCOMPLETE – Factory Shop Cash Up – ${niceDate}`, `<div style="font-family:Arial,Helvetica,sans-serif"><p>No cash up was captured for <b>${esc(niceDate)}</b> by 7 pm.</p><p>A final report will follow if it is completed tonight.</p></div>`);
+    await send(REPORT_TO, `INCOMPLETE – Factory Shop Cash Up – ${niceDate}`, `<div style="font-family:Arial,Helvetica,sans-serif"><p>No cash up was captured for <b>${esc(niceDate)}</b> by 8 pm.</p><p>A final report will follow if it is completed tonight.</p></div>`);
   } else {
     await send(REPORT_TO, `${complete ? "" : "INCOMPLETE – "}Factory Shop Cash Up – ${niceDate}`,
-      reportHtml("Factory Shop Cash Up", complete ? "" : `Incomplete at 7 pm: missing ${missing.join(", ")}. A final report follows once it is complete.`),
-      complete ? "Completed on time" : `INCOMPLETE at 7 pm - missing ${missing.join(", ")}`);
+      reportHtml("Factory Shop Cash Up", complete ? "" : `Incomplete at 8 pm: missing ${missing.join(", ")}. A final report follows once it is complete.`),
+      complete ? "Completed on time" : `INCOMPLETE at 8 pm - missing ${missing.join(", ")}`);
   }
   await logRef.set({ date: DATE, sentAt: now, complete, missing, ullaAlerted: !complete, martieFinalSent: complete }, { merge: true });
 } else if (MODE === "nine") {
-  if (log.martieFinalSent) { console.log("Complete report already sent at 7 pm. Nothing to do."); process.exit(0); }
+  if (log.martieFinalSent) { console.log("Complete report already sent at 8 pm. Nothing to do."); process.exit(0); }
   if (complete) {
     const last = Math.max(...[W, Rt, Mg, Cd].map(d => signedTime(d)?.getTime() || 0));
     const lastStr = new Date(last).toLocaleString("en-ZA", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
     const late = last > DEADLINE.getTime();
     const note = log.sentAt
-      ? `This replaces the incomplete 7 pm report.${late ? ` The last signature was at ${lastStr}, after the 7 pm deadline.` : ""}`
-      : (late ? `Signed late: the last signature was at ${lastStr}, after the 7 pm deadline.` : "");
+      ? `This replaces the incomplete 8 pm report.${late ? ` The last signature was at ${lastStr}, after the 8 pm deadline.` : ""}`
+      : (late ? `Signed late: the last signature was at ${lastStr}, after the 8 pm deadline.` : "");
     let html = reportHtml(log.sentAt ? "Factory Shop Cash Up – final" : "Factory Shop Cash Up", note);
     html = html.replace("background:#f8e4e0;color:#b03a2a", "background:#f7edd6;color:#9a6a12");
     await send(REPORT_TO, `${log.sentAt ? "FINAL – " : ""}Factory Shop Cash Up – ${niceDate}`, html,
       late ? `Completed late - last signature at ${lastStr}` : "Completed on time");
     await logRef.set({ date: DATE, complete: true, martieFinalSent: true, finalSentAt: now }, { merge: true });
   } else {
-    if (!log.sentAt) {  // the 7 pm run never happened: send what there is so Martie is not left without a report
+    if (!log.sentAt) {  // the 8 pm run never happened: send what there is so Martie is not left without a report
       await send(REPORT_TO, `INCOMPLETE – Factory Shop Cash Up – ${niceDate}`, nothing
         ? `<div style="font-family:Arial,Helvetica,sans-serif"><p>No cash up was captured for <b>${esc(niceDate)}</b>.</p></div>`
         : reportHtml("Factory Shop Cash Up", `Incomplete: missing ${missing.join(", ")}.`),

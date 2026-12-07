@@ -1,5 +1,5 @@
-// The cash-up rules shared by the app (app.js), the PDF report (report-pdf.js) and the 7 pm email job
-// (scripts/daily-check.mjs): payment lines per shop, amounts, dates, totals and the 7 pm deadline.
+// The cash-up rules shared by the app (app.js), the PDF report (report-pdf.js) and the 8 pm email job
+// (scripts/daily-check.mjs): payment lines per shop, amounts, dates, totals and the 8 pm deadline.
 // Plain JavaScript with no page or database access, so it runs in the browser and in Node.
 
 export const METHODS = [
@@ -25,8 +25,8 @@ export const DEPTS = {
 };
 // City Deep is a separate shop with its own cash up; it is required from this date
 export const CD_START = "2026-10-20";
-// Every sheet and the manager must be signed by this hour (7 pm)
-export const DEADLINE_HOUR = 19;
+// Every sheet and the manager must be signed by this hour (8 pm)
+export const DEADLINE_HOUR = 20;
 export const cdOn = date => String(date || "") >= CD_START;
 export const SHEETS = ["wholesale", "retail", "citydeep"];
 // The stored sheets of one day, one per shop plus the manager's sign-off; null until loaded
@@ -276,8 +276,8 @@ export function dayInfo(date, W, Rt, M, C) {
     kind: "open",
     label:
       mins < 24 * 60
-        ? `Due by 7 pm · ${Math.floor(mins / 60)}h ${mins % 60}m left`
-        : "Due by 7 pm on " + shortDate(date),
+        ? `Due by 8 pm · ${Math.floor(mins / 60)}h ${mins % 60}m left`
+        : "Due by 8 pm on " + shortDate(date),
     cls: "draft",
     missing,
   };

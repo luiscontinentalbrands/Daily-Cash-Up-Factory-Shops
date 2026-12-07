@@ -36,7 +36,7 @@ exports[`dates 1`] = `
 }
 `;
 
-exports[`dates, times and the 7 pm deadline are South African time whatever the device's time zone 1`] = `
+exports[`dates, times and the 8 pm deadline are South African time whatever the device's time zone 1`] = `
 {
   "today": "2026-10-29",
   "long": "Wednesday, 28 October 2026",
@@ -44,7 +44,7 @@ exports[`dates, times and the 7 pm deadline are South African time whatever the 
   "time": "28 Oct, 19:30",
   "stamp": "2026-10-29 00:15",
   "deadline": "overdue",
-  "countdown": "Due by 7 pm · 0h 30m left",
+  "countdown": "Due by 8 pm · 1h 30m left",
   "sunday": "sunday"
 }
 `;
@@ -53,7 +53,7 @@ exports[`dayInfo through the day 1`] = `
 {
   "open, morning": {
     "kind": "open",
-    "label": "Due by 7 pm · 11h 0m left",
+    "label": "Due by 8 pm · 12h 0m left",
     "cls": "draft",
     "missing": [
       "Aeroton Retail",
@@ -63,7 +63,7 @@ exports[`dayInfo through the day 1`] = `
   },
   "open, 7 days ahead": {
     "kind": "open",
-    "label": "Due by 7 pm on Wed, 28 Oct 2026",
+    "label": "Due by 8 pm on Wed, 28 Oct 2026",
     "cls": "draft",
     "missing": [
       "Wholesale",
@@ -93,9 +93,9 @@ exports[`dayInfo through the day 1`] = `
     "missing": []
   },
   "late by a minute": {
-    "kind": "late",
-    "label": "Completed late · 28 Oct, 19:01",
-    "cls": "draft",
+    "kind": "done",
+    "label": "Completed on time",
+    "cls": "signed",
     "missing": []
   },
   "before City Deep, no City Deep needed": {

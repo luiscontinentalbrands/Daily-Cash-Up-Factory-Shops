@@ -62,7 +62,7 @@ export const at = (date, hhmm) => new Date(`${date}T${hhmm}:00+02:00`).toISOStri
 
 // A typical day: every shop has figures; `signed` lists which sheets are signed (at 17:00, manager 18:30).
 export function dayDocs(date, { signed = [], late = false } = {}) {
-  const sig = (dept, who, time) => (signed.includes(dept) ? { signedBy: who, signedAt: at(date, late && dept === "manager" ? "19:40" : time) } : {});
+  const sig = (dept, who, time) => (signed.includes(dept) ? { signedBy: who, signedAt: at(date, late && dept === "manager" ? "20:40" : time) } : {});
   const docs = {
     [`cashups/${date}_wholesale`]: sheet(date, "wholesale", {
       cashier: "Wanda Wholesale", notes: "R50 short, float counted twice", damaged: "100.00", damagedNotes: "1 x R100 torn",

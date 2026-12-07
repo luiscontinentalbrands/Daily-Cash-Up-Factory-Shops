@@ -1,4 +1,4 @@
-// Characterization tests: scripts/daily-check.mjs, the 7 pm and 9 pm email job.
+// Characterization tests: scripts/daily-check.mjs, the 8 pm and 9 pm email job.
 // Runs the real script in a child process with fake firebase-admin, nodemailer and jsPDF,
 // and records every email it would send and every database write. Nothing is sent.
 import { test } from "node:test";
@@ -38,18 +38,18 @@ function run(mode, { docs = {}, date = DAY, now = `${DAY}T19:05:00+02:00`, log, 
 
 const ALL = ["wholesale", "retail", "citydeep", "manager"];
 const cases = [
-  ["7 pm, complete on time", "seven", { docs: dayDocs(DAY, { signed: ALL }) }],
-  ["7 pm, signatures missing", "seven", { docs: dayDocs(DAY, { signed: ["wholesale", "retail"] }) }],
-  ["7 pm, manager signed after 7 pm counts as missing", "seven", { docs: dayDocs(DAY, { signed: ALL, late: true }), now: `${DAY}T19:45:00+02:00` }],
-  ["7 pm, nothing captured", "seven", {}],
-  ["7 pm, before City Deep", "seven", { date: PRE, docs: dayDocs(PRE, { signed: ["wholesale", "retail", "manager"] }), now: `${PRE}T19:05:00+02:00` }],
-  ["7 pm, City Deep sheet without its own start date", "seven", { date: PRE, docs: { ...dayDocs(PRE, { signed: ["wholesale", "retail", "manager"] }), [`cashups/${PRE}_citydeep`]: { ...dayDocs(DAY)[`cashups/${DAY}_citydeep`], date: PRE } }, now: `${PRE}T19:05:00+02:00` }],
-  ["9 pm, final already sent at 7 pm", "nine", { docs: dayDocs(DAY, { signed: ALL }), log: { sentAt: "x", martieFinalSent: true }, now: `${DAY}T21:00:00+02:00` }],
-  ["9 pm, completed late after an incomplete 7 pm report", "nine", { docs: dayDocs(DAY, { signed: ALL, late: true }), log: { sentAt: at(DAY, "19:05"), martieFinalSent: false }, now: `${DAY}T21:00:00+02:00` }],
-  ["9 pm, complete on time but no 7 pm run", "nine", { docs: dayDocs(DAY, { signed: ALL }), now: `${DAY}T21:00:00+02:00` }],
+  ["8 pm, complete on time", "seven", { docs: dayDocs(DAY, { signed: ALL }) }],
+  ["8 pm, signatures missing", "seven", { docs: dayDocs(DAY, { signed: ["wholesale", "retail"] }) }],
+  ["8 pm, manager signed after 8 pm counts as missing", "seven", { docs: dayDocs(DAY, { signed: ALL, late: true }), now: `${DAY}T20:45:00+02:00` }],
+  ["8 pm, nothing captured", "seven", {}],
+  ["8 pm, before City Deep", "seven", { date: PRE, docs: dayDocs(PRE, { signed: ["wholesale", "retail", "manager"] }), now: `${PRE}T19:05:00+02:00` }],
+  ["8 pm, City Deep sheet without its own start date", "seven", { date: PRE, docs: { ...dayDocs(PRE, { signed: ["wholesale", "retail", "manager"] }), [`cashups/${PRE}_citydeep`]: { ...dayDocs(DAY)[`cashups/${DAY}_citydeep`], date: PRE } }, now: `${PRE}T19:05:00+02:00` }],
+  ["9 pm, final already sent at 8 pm", "nine", { docs: dayDocs(DAY, { signed: ALL }), log: { sentAt: "x", martieFinalSent: true }, now: `${DAY}T21:00:00+02:00` }],
+  ["9 pm, completed late after an incomplete 8 pm report", "nine", { docs: dayDocs(DAY, { signed: ALL, late: true }), log: { sentAt: at(DAY, "19:05"), martieFinalSent: false }, now: `${DAY}T21:00:00+02:00` }],
+  ["9 pm, complete on time but no 8 pm run", "nine", { docs: dayDocs(DAY, { signed: ALL }), now: `${DAY}T21:00:00+02:00` }],
   ["9 pm, still missing", "nine", { docs: dayDocs(DAY, { signed: ["wholesale"] }), log: { sentAt: at(DAY, "19:05") }, now: `${DAY}T21:00:00+02:00` }],
-  ["9 pm, still missing and no 7 pm run", "nine", { docs: dayDocs(DAY, { signed: ["wholesale"] }), now: `${DAY}T21:00:00+02:00` }],
-  ["9 pm, nothing captured and no 7 pm run", "nine", { now: `${DAY}T21:00:00+02:00` }],
+  ["9 pm, still missing and no 8 pm run", "nine", { docs: dayDocs(DAY, { signed: ["wholesale"] }), now: `${DAY}T21:00:00+02:00` }],
+  ["9 pm, nothing captured and no 8 pm run", "nine", { now: `${DAY}T21:00:00+02:00` }],
   ["Sunday", "seven", { date: SUN, now: `${SUN}T19:05:00+02:00` }],
   ["delayed 9 pm run after midnight checks the day before", "nine", { date: null, docs: dayDocs(DAY, { signed: ALL }), now: "2026-10-29T00:30:00+02:00" }],
   ["no date given, daytime", "seven", { date: null, docs: dayDocs(DAY, { signed: ALL }) }],

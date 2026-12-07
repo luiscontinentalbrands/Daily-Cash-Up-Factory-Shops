@@ -4,7 +4,7 @@ A secure, live, shared daily cash up for the factory shop.
 
 - **Website** on GitHub Pages: staff open it on any phone, tablet or PC.
 - **Data** in Google Firebase: every change shows up live for everyone, and nothing is stored on the phone.
-- **Emails** from GitHub Actions: at 7 pm Ulla is alerted if a signature is missing and Martie gets the day's report. At 9 pm Martie gets the final report if the day was signed late.
+- **Emails** from GitHub Actions: at 8 pm Ulla is alerted if a signature is missing and Martie gets the day's report. At 9 pm Martie gets the final report if the day was signed late.
 
 ---
 
@@ -57,7 +57,7 @@ There are no email logins. Each device is set up once with the shop's **secret a
 
 In Firebase, open **AI Logic** (search for it at the top of the console) → **Get started** → choose **Gemini Developer API** → **Enable**. That's all. The app then reads the figures from the photo of the last page of the till report and keeps the photo with the day's cash up. Without this step photos are still kept, and the figures are typed by hand.
 
-### Part 4 — Switch on the 7 pm and 9 pm emails
+### Part 4 — Switch on the 8 pm and 9 pm emails
 
 The emails are sent from a Gmail account by GitHub. They need two secrets.
 
@@ -83,7 +83,7 @@ The emails are sent from a Gmail account by GitHub. They need two secrets.
 
 GitHub → **Actions → Cash up daily check → Run workflow**. Choose mode `seven` and click **Run workflow**. Within a minute or two Ulla and Martie should get an email. You can enter a past date to test with real data.
 
-After that it runs by itself at **19:05** and **21:00**, Monday to Saturday. GitHub sometimes starts scheduled runs a few minutes late. The 7 pm check still judges each signature by the time it was made, not by when the job ran.
+After that it runs by itself at **20:05** and **21:00**, Monday to Saturday. GitHub sometimes starts scheduled runs a few minutes late. The 8 pm check still judges each signature by the time it was made, not by when the job ran.
 
 > GitHub pauses scheduled jobs in a repository with no activity for 60 days. If the emails stop, go to **Actions** and click **Enable workflow**.
 
@@ -97,7 +97,7 @@ After that it runs by itself at **19:05** and **21:00**, Monday to Saturday. Git
 
 1. Open the app link and sign in.
 2. **Wholesale / Retail cashier:** open your tab and enter **Per report** (the till / Z-report) and **Deposited** (actually counted) for each payment type. Add any damaged notes and coins and a note explaining any variance, then sign in the box and tap **Sign & submit**.
-3. **Manager:** open **End of Day**, check the combined figures, and sign. Everything must be signed by **7 pm** (Monday to Saturday).
+3. **Manager:** open **End of Day**, check the combined figures, and sign. Everything must be signed by **8 pm** (Monday to Saturday).
 4. **Sign out** when you're done, especially on a shared device.
 
 ## Files
@@ -107,7 +107,7 @@ After that it runs by itself at **19:05** and **21:00**, Monday to Saturday. Git
 | `index.html`, `style.css`, `app.js` | The website |
 | `firebase-config.js` | Which Firebase project to use (fill this in) |
 | `firestore.rules` | The security rules (paste into Firebase) |
-| `.github/workflows/cashup-daily-check.yml` | The 7 pm / 9 pm schedule |
+| `.github/workflows/cashup-daily-check.yml` | The 8 pm / 9 pm schedule |
 | `scripts/daily-check.mjs` | Builds and sends the emails |
 
 ## Firebase cost

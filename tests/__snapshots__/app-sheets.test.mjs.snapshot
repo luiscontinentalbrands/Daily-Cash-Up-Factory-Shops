@@ -1,6 +1,6 @@
 exports[`before City Deep started: retail sheet and banner 1`] = `
 <main id="main">
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 7h 0m left. Wholesale, Aeroton Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 8h 0m left. Wholesale, Aeroton Retail and the manager must all sign."</div>
   " "
   <div class="deptband retail" role="heading" aria-level="2">
     <div>
@@ -536,13 +536,13 @@ exports[`before City Deep started: retail sheet and banner 1`] = `
 `;
 
 exports[`changing the date and the minute refresh 1`] = `
-## before 7 pm
-<div class="banner wait" style="font-weight:500">"Due by 7 pm · 0h 2m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+## before 8 pm
+<div class="banner wait" style="font-weight:500">"Due by 8 pm · 1h 2m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
 `;
 
 exports[`changing the date and the minute refresh 2`] = `
 ## after the minute refresh
-<div class="banner wait" style="font-weight:500">"Due by 7 pm · 0h 2m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+<div class="banner wait" style="font-weight:500">"Due by 8 pm · 1h 2m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
 `;
 
 exports[`changing the date and the minute refresh 3`] = `
@@ -563,7 +563,7 @@ exports[`changing the date and the minute refresh 3`] = `
 exports[`empty sheets, as their own cashier/manager 1`] = `
 ## wholesale
 <main id="main">
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 9h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 10h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband wholesale" role="heading" aria-level="2">
     <div>
@@ -935,7 +935,7 @@ exports[`empty sheets, as their own cashier/manager 1`] = `
 exports[`empty sheets, as their own cashier/manager 2`] = `
 ## retail
 <main id="main">
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 9h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 10h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband retail" role="heading" aria-level="2">
     <div>
@@ -1467,7 +1467,7 @@ exports[`empty sheets, as their own cashier/manager 2`] = `
 exports[`empty sheets, as their own cashier/manager 3`] = `
 ## citydeep
 <main id="main">
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 9h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 10h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband citydeep" role="heading" aria-level="2">
     <div>
@@ -2343,7 +2343,7 @@ NOT SAVED. Could not reach the database (unavailable). Check the connection.
 exports[`sheets with figures, draft and signed, seen by different roles 1`] = `
 ## u-whole on wholesale, signed: none
 <main id="main">
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 1h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 2h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband wholesale" role="heading" aria-level="2">
     <div>
@@ -2715,7 +2715,7 @@ exports[`sheets with figures, draft and signed, seen by different roles 1`] = `
 exports[`sheets with figures, draft and signed, seen by different roles 2`] = `
 ## u-retail on retail, signed: none
 <main id="main">
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 1h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 2h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband retail" role="heading" aria-level="2">
     <div>
@@ -3253,7 +3253,7 @@ exports[`sheets with figures, draft and signed, seen by different roles 2`] = `
 exports[`sheets with figures, draft and signed, seen by different roles 3`] = `
 ## u-cd on citydeep, signed: none
 <main id="main">
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 1h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 2h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband citydeep" role="heading" aria-level="2">
     <div>
@@ -3611,7 +3611,7 @@ exports[`sheets with figures, draft and signed, seen by different roles 4`] = `
     </span>
     <button class="btn" type="button" id="goreopen">"Reopen to correct"</button>
   </div>
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 1h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 2h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband wholesale" role="heading" aria-level="2">
     <div>
@@ -3961,7 +3961,7 @@ exports[`sheets with figures, draft and signed, seen by different roles 5`] = `
     </span>
     <button class="btn" type="button" id="goreopen">"Reopen to correct"</button>
   </div>
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 1h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 2h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband retail" role="heading" aria-level="2">
     <div>
@@ -4477,7 +4477,7 @@ exports[`sheets with figures, draft and signed, seen by different roles 6`] = `
     </span>
     <button class="btn" type="button" id="goreopen">"Reopen to correct"</button>
   </div>
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 1h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 2h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband citydeep" role="heading" aria-level="2">
     <div>
@@ -4798,7 +4798,7 @@ exports[`sheets with figures, draft and signed, seen by different roles 7`] = `
 ## u-retail on wholesale, signed: none
 <main id="main">
   <div class="notice">"You are signed in as Aeroton Retail manager, so the Wholesale sheet is view-only for you."</div>
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 1h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 2h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband wholesale" role="heading" aria-level="2">
     <div>

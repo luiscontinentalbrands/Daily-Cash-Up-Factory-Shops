@@ -50,7 +50,7 @@ exports[`End of Day screen through the day 1`] = `
 ## open, nothing signed
 <main id="main">
   " "
-  <div class="banner wait">"Day still open. Due by 7 pm · 9h 0m left. Still to sign: Wholesale, Aeroton Retail, Manager, City Deep Retail."</div>
+  <div class="banner wait">"Day still open. Due by 8 pm · 10h 0m left. Still to sign: Wholesale, Aeroton Retail, Manager, City Deep Retail."</div>
   " "
   <div class="eyebrow" style="margin:4px 0 8px">"All shops together · Aeroton (Wholesale + Aeroton Retail) and City Deep Retail"</div>
   " "
@@ -340,7 +340,7 @@ exports[`End of Day screen through the day 1`] = `
     " "
     <div class="sheet-head">
       <div>
-        <div class="eyebrow">"End-of-day sign-off · all shops · due by 7 pm"</div>
+        <div class="eyebrow">"End-of-day sign-off · all shops · due by 8 pm"</div>
         <h2>"Manager signature"</h2>
       </div>
       <span class="chip">"Not signed"</span>
@@ -359,7 +359,7 @@ exports[`End of Day screen through the day 2`] = `
 ## open, last hour
 <main id="main">
   " "
-  <div class="banner wait">"Day still open. Due by 7 pm · 0h 45m left. Still to sign: Aeroton Retail, Manager, City Deep Retail."</div>
+  <div class="banner wait">"Day still open. Due by 8 pm · 1h 45m left. Still to sign: Aeroton Retail, Manager, City Deep Retail."</div>
   " "
   <div class="eyebrow" style="margin:4px 0 8px">"All shops together · Aeroton (Wholesale + Aeroton Retail) and City Deep Retail"</div>
   " "
@@ -651,7 +651,7 @@ exports[`End of Day screen through the day 2`] = `
     " "
     <div class="sheet-head">
       <div>
-        <div class="eyebrow">"End-of-day sign-off · all shops · due by 7 pm"</div>
+        <div class="eyebrow">"End-of-day sign-off · all shops · due by 8 pm"</div>
         <h2>"Manager signature"</h2>
       </div>
       <span class="chip">"Not signed"</span>
@@ -670,7 +670,7 @@ exports[`End of Day screen through the day 3`] = `
 ## overdue
 <main id="main">
   " "
-  <div class="banner bad">"Past the 7 pm deadline. Missing signature: Manager, City Deep Retail. Ulla is notified by email."</div>
+  <div class="banner wait">"Day still open. Due by 8 pm · 0h 30m left. Still to sign: Manager, City Deep Retail."</div>
   " "
   <div class="eyebrow" style="margin:4px 0 8px">"All shops together · Aeroton (Wholesale + Aeroton Retail) and City Deep Retail"</div>
   " "
@@ -964,7 +964,7 @@ exports[`End of Day screen through the day 3`] = `
     " "
     <div class="sheet-head">
       <div>
-        <div class="eyebrow">"End-of-day sign-off · all shops · due by 7 pm"</div>
+        <div class="eyebrow">"End-of-day sign-off · all shops · due by 8 pm"</div>
         <h2>"Manager signature"</h2>
       </div>
       <span class="chip">"Not signed"</span>
@@ -983,7 +983,7 @@ exports[`End of Day screen through the day 4`] = `
 ## closed late
 <main id="main">
   " "
-  <div class="banner wait">"Day closed, but after the 7 pm deadline. Completed late · 28 Oct, 19:40."</div>
+  <div class="banner wait">"Day closed, but after the 8 pm deadline. Completed late · 28 Oct, 20:40."</div>
   " "
   <div class="eyebrow" style="margin:4px 0 8px">"All shops together · Aeroton (Wholesale + Aeroton Retail) and City Deep Retail"</div>
   " "
@@ -1262,7 +1262,7 @@ exports[`End of Day screen through the day 4`] = `
           <div class="sig-img">
             <img src="data:image/png;base64,U0lHTkFUVVJF" alt="Manager signature">
           </div>
-          <div class="who">"Manny Manager · 28 Oct, 19:40"</div>
+          <div class="who">"Manny Manager · 28 Oct, 20:40"</div>
         </div>
       </div>
       " "
@@ -1281,7 +1281,7 @@ exports[`End of Day screen through the day 4`] = `
     " "
     <div class="sheet-head">
       <div>
-        <div class="eyebrow">"End-of-day sign-off · all shops · due by 7 pm"</div>
+        <div class="eyebrow">"End-of-day sign-off · all shops · due by 8 pm"</div>
         <h2>"Manager signature"</h2>
       </div>
       <span class="chip signed">"Signed off"</span>
@@ -1299,7 +1299,7 @@ exports[`End of Day screen through the day 4`] = `
           <div>
             <div class="eyebrow">"Signed by"</div>
             <div class="signer-static">"Manny Manager"</div>
-            <div class="msg">"28 Oct, 19:40"</div>
+            <div class="msg">"28 Oct, 20:40"</div>
           </div>
           " "
           <div class="msg">"This day is locked. Reopen it only to correct a mistake; the signature is removed, the reopen is recorded, and it must be signed again."</div>
@@ -1620,7 +1620,7 @@ exports[`End of Day screen through the day 5`] = `
     " "
     <div class="sheet-head">
       <div>
-        <div class="eyebrow">"End-of-day sign-off · all shops · due by 7 pm"</div>
+        <div class="eyebrow">"End-of-day sign-off · all shops · due by 8 pm"</div>
         <h2>"Manager signature"</h2>
       </div>
       <span class="chip signed">"Signed off"</span>
@@ -1915,7 +1915,7 @@ exports[`End of Day screen through the day 6`] = `
     " "
     <div class="sheet-head">
       <div>
-        <div class="eyebrow">"End-of-day sign-off · Wholesale + Aeroton Retail · due by 7 pm"</div>
+        <div class="eyebrow">"End-of-day sign-off · Wholesale + Aeroton Retail · due by 8 pm"</div>
         <h2>"Manager signature"</h2>
       </div>
       <span class="chip signed">"Signed off"</span>
@@ -2246,7 +2246,7 @@ exports[`End of Day screen through the day 7`] = `
     " "
     <div class="sheet-head">
       <div>
-        <div class="eyebrow">"End-of-day sign-off · all shops · due by 7 pm"</div>
+        <div class="eyebrow">"End-of-day sign-off · all shops · due by 8 pm"</div>
         <h2>"Manager signature"</h2>
       </div>
       <span class="chip">"Not signed"</span>
@@ -2265,7 +2265,7 @@ exports[`End of Day screen through the day 8`] = `
 ## tomorrow, seen today
 <main id="main">
   " "
-  <div class="banner wait">"Day still open. Due by 7 pm on Thu, 29 Oct 2026. Still to sign: Wholesale, Aeroton Retail, Manager, City Deep Retail."</div>
+  <div class="banner wait">"Day still open. Due by 8 pm on Thu, 29 Oct 2026. Still to sign: Wholesale, Aeroton Retail, Manager, City Deep Retail."</div>
   " "
   <div class="eyebrow" style="margin:4px 0 8px">"All shops together · Aeroton (Wholesale + Aeroton Retail) and City Deep Retail"</div>
   " "
@@ -2555,7 +2555,7 @@ exports[`End of Day screen through the day 8`] = `
     " "
     <div class="sheet-head">
       <div>
-        <div class="eyebrow">"End-of-day sign-off · all shops · due by 7 pm"</div>
+        <div class="eyebrow">"End-of-day sign-off · all shops · due by 8 pm"</div>
         <h2>"Manager signature"</h2>
       </div>
       <span class="chip">"Not signed"</span>
@@ -3076,7 +3076,7 @@ Aeroton Retail petty cash (not banked),200.00,R200 cleaning materials
 Aeroton Retail CashGuard deposited in Nedbank,4900.00
 "Aeroton Retail CashGuard counted & retained, not banked",300.00
 Manager signed by,,
-Day status,"Overdue · missing Wholesale, Aeroton Retail, Manager"
+Day status,Due by 8 pm · 0h 0m left
 `;
 
 exports[`email the PDF: share sheet, cancelled share, or download plus mailto 1`] = `

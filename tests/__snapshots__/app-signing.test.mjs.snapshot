@@ -642,7 +642,7 @@ exports[`manager reopens a sheet after the day is closed: the day reopens first 
   " "
   <div class="sheet-head">
     <div>
-      <div class="eyebrow">"End-of-day sign-off · all shops · due by 7 pm"</div>
+      <div class="eyebrow">"End-of-day sign-off · all shops · due by 8 pm"</div>
       <h2>"Manager signature"</h2>
     </div>
     <span class="chip">"Not signed"</span>
@@ -744,7 +744,7 @@ exports[`manager sign-off before City Deep started 1`] = `
   " "
   <div class="sheet-head">
     <div>
-      <div class="eyebrow">"End-of-day sign-off · Wholesale + Aeroton Retail · due by 7 pm"</div>
+      <div class="eyebrow">"End-of-day sign-off · Wholesale + Aeroton Retail · due by 8 pm"</div>
       <h2>"Manager signature"</h2>
     </div>
     <span class="chip">"Not signed"</span>
@@ -1150,7 +1150,7 @@ exports[`manager sign-off: waiting for shops, different person, success 5`] = `
     " "
     <div class="sheet-head">
       <div>
-        <div class="eyebrow">"End-of-day sign-off · all shops · due by 7 pm"</div>
+        <div class="eyebrow">"End-of-day sign-off · all shops · due by 8 pm"</div>
         <h2>"Manager signature"</h2>
       </div>
       <span class="chip signed">"Signed off"</span>
@@ -1388,7 +1388,7 @@ exports[`signing a shop sheet: checks, then the signature and the audit entry 5`
     </span>
     <button class="btn" type="button" id="goreopen">"Reopen to correct"</button>
   </div>
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 3h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 4h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband wholesale" role="heading" aria-level="2">
     <div>

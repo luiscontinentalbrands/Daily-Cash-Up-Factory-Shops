@@ -1,4 +1,4 @@
-import { firebaseConfig, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=2026-11-26b";
+import { firebaseConfig, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=2026-12-07a";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 import {
   initializeAppCheck,
@@ -62,20 +62,20 @@ import {
   declarationTills,
   blankTill,
   DECL_STATEMENT,
-} from "./cashup-core.js?v=2026-11-26b";
+} from "./cashup-core.js?v=2026-12-07a";
 import {
   explainReaderError,
   parseReaderReply,
   readWithAI,
   readerPrompt,
   readerValues,
-} from "./photo-reader.js?v=2026-11-26b";
+} from "./photo-reader.js?v=2026-12-07a";
 
 /* ---------- constants & helpers ---------- */
 // Version for cache-busting. When releasing, change it everywhere it is written: index.html (twice), the imports
 // above, and the imports in photo-reader.js, report-pdf.js and scripts/daily-check.mjs (search for the value).
-const APP_VERSION = "2026-11-26b";
-// Timings and limits (the on-screen texts that mention them, e.g. "7 pm" or "15 minutes", are written out separately)
+const APP_VERSION = "2026-12-07a";
+// Timings and limits (the on-screen texts that mention them, e.g. "8 pm" or "15 minutes", are written out separately)
 const SAVE_DELAY_MS = 700; // save this long after the last change
 const IDLE_LOCK_MS = 15 * 60000; // lock the app after this long without use
 const PIN_MAX_TRIES = 5; // wrong PINs allowed on this device…
@@ -855,7 +855,7 @@ function render(force) {
 
 function banner(di) {
   if (di.kind === "sunday") return "";
-  return `<div class="banner ${di.kind === "done" ? "ok" : di.kind === "overdue" ? "bad" : "wait"}" style="font-weight:500">${di.kind === "overdue" ? "Past the 7 pm deadline. Missing: " + di.missing.join(", ") + "." : di.kind === "open" ? di.label + ". " + (cdOn(state.date) ? "Wholesale, Aeroton Retail, City Deep Retail and the manager" : "Wholesale, Aeroton Retail and the manager") + " must all sign." : di.label + "."}</div>`;
+  return `<div class="banner ${di.kind === "done" ? "ok" : di.kind === "overdue" ? "bad" : "wait"}" style="font-weight:500">${di.kind === "overdue" ? "Past the 8 pm deadline. Missing: " + di.missing.join(", ") + "." : di.kind === "open" ? di.label + ". " + (cdOn(state.date) ? "Wholesale, Aeroton Retail, City Deep Retail and the manager" : "Wholesale, Aeroton Retail and the manager") + " must all sign." : di.label + "."}</div>`;
 }
 
 function cgNote(t) {
@@ -1552,11 +1552,11 @@ function combinedLine(m, shops) {
 // The banner at the top of End of Day: [class, text]
 function endOfDayBanner(info) {
   if (info.kind === "done") return ["ok", "Day closed on time. All cash ups and the manager have signed."];
-  if (info.kind === "late") return ["wait", "Day closed, but after the 7 pm deadline. " + info.label + "."];
+  if (info.kind === "late") return ["wait", "Day closed, but after the 8 pm deadline. " + info.label + "."];
   if (info.kind === "overdue")
     return [
       "bad",
-      "Past the 7 pm deadline. Missing signature: " + info.missing.join(", ") + ". Ulla is notified by email.",
+      "Past the 8 pm deadline. Missing signature: " + info.missing.join(", ") + ". Ulla is notified by email.",
     ];
   if (info.kind === "sunday") return ["wait", "Sunday is not a trading day."];
   return ["wait", "Day still open. " + info.label + ". Still to sign: " + info.missing.join(", ") + "."];
@@ -1729,7 +1729,7 @@ function renderCombined() {
     </div>
   </section>
   <section class="sheet">
-    <div class="sheet-head"><div><div class="eyebrow">End-of-day sign-off · ${showCD ? "all shops" : "Wholesale + Aeroton Retail"} · due by 7 pm</div><h2>Manager signature</h2></div>${M.status === "signed" ? '<span class="chip signed">Signed off</span>' : '<span class="chip">Not signed</span>'}</div>
+    <div class="sheet-head"><div><div class="eyebrow">End-of-day sign-off · ${showCD ? "all shops" : "Wholesale + Aeroton Retail"} · due by 8 pm</div><h2>Manager signature</h2></div>${M.status === "signed" ? '<span class="chip signed">Signed off</span>' : '<span class="chip">Not signed</span>'}</div>
     <div class="sheet-body">${managerSignOff(M, waiting)}</div>
   </section>
 `;

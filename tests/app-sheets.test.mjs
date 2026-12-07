@@ -137,7 +137,7 @@ test("leaving the page or switching tabs saves typing at once", async t => {
 
 test("changing the date and the minute refresh", async t => {
   const app = await boot(t, { me: "u-whole", docs: { ...dayDocs(DAY), ...dayDocs(PRE) }, now: `${DAY}T18:58:30+02:00` });
-  snap(t, app.html(".banner"), "before 7 pm");
+  snap(t, app.html(".banner"), "before 8 pm");
   await app.advance(60000);
   snap(t, app.html(".banner"), "after the minute refresh");
   await app.date(PRE);

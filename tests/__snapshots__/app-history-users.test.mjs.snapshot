@@ -23,7 +23,7 @@ exports[`History: days newest first, status and totals; tap a day to open End of
       <button class="hrow cd" data-d="2026-10-28">
         <div>
           <div class="d">"Wed, 28 Oct 2026"</div>
-          <span class="chip bad" style="margin-top:4px">"Overdue"</span>
+          <span class="chip draft" style="margin-top:4px">"Open"</span>
         </div>
         <div>
           <div class="eyebrow">"Wholesale"</div>

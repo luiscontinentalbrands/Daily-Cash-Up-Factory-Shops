@@ -145,42 +145,42 @@ exports[`default tab and visible tabs per role 1`] = `
     "users": true,
     "notBanked": true,
     "header": "bar dept-wholesale",
-    "foot": "Live sync active · shared by all users · App version 2026-11-26b"
+    "foot": "Live sync active · shared by all users · App version 2026-12-07a"
   },
   "wholesale Wanda Wholesale": {
     "tab": "wholesale",
     "users": false,
     "notBanked": false,
     "header": "bar dept-wholesale",
-    "foot": "Live sync active · shared by all users · App version 2026-11-26b"
+    "foot": "Live sync active · shared by all users · App version 2026-12-07a"
   },
   "retail Rita Retail": {
     "tab": "retail",
     "users": false,
     "notBanked": false,
     "header": "bar dept-retail",
-    "foot": "Live sync active · shared by all users · App version 2026-11-26b"
+    "foot": "Live sync active · shared by all users · App version 2026-12-07a"
   },
   "citydeep Cindy Deep": {
     "tab": "citydeep",
     "users": false,
     "notBanked": false,
     "header": "bar dept-citydeep",
-    "foot": "Live sync active · shared by all users · App version 2026-11-26b"
+    "foot": "Live sync active · shared by all users · App version 2026-12-07a"
   },
   "manager Manny Manager": {
     "tab": "combined",
     "users": false,
     "notBanked": true,
     "header": "bar",
-    "foot": "Live sync active · shared by all users · App version 2026-11-26b"
+    "foot": "Live sync active · shared by all users · App version 2026-12-07a"
   },
   "manager Mona Second": {
     "tab": "combined",
     "users": false,
     "notBanked": true,
     "header": "bar",
-    "foot": "Live sync active · shared by all users · App version 2026-11-26b"
+    "foot": "Live sync active · shared by all users · App version 2026-12-07a"
   }
 }
 `;
@@ -255,7 +255,7 @@ exports[`first administrator 5`] = `
 exports[`first administrator 6`] = `
 ## app started
 <main id="main">
-  <div class="banner wait" style="font-weight:500">"Due by 7 pm · 9h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
+  <div class="banner wait" style="font-weight:500">"Due by 8 pm · 10h 0m left. Wholesale, Aeroton Retail, City Deep Retail and the manager must all sign."</div>
   " "
   <div class="deptband wholesale" role="heading" aria-level="2">
     <div>

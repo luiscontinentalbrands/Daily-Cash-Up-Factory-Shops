@@ -1,17 +1,17 @@
 name: Cash up daily check
 
 # Times are UTC. South Africa is UTC+2 all year.
-#   17:05 UTC = 19:05 SAST  → 7 pm check (alert Ulla, report to Martie)
+#   18:05 UTC = 20:05 SAST  → 8 pm check (alert Ulla, report to Martie)
 #   19:00 UTC = 21:00 SAST  → 9 pm follow-up (final report to Martie if the day was signed late)
 # Monday to Saturday only. GitHub can start scheduled runs a few minutes late.
 on:
   schedule:
-    - cron: "5 17 * * 1-6"
+    - cron: "5 18 * * 1-6"
     - cron: "0 19 * * 1-6"
   workflow_dispatch:
     inputs:
       mode:
-        description: "seven (7 pm check) or nine (9 pm follow-up)"
+        description: "seven (8 pm check) or nine (9 pm follow-up)"
         required: true
         default: "seven"
       date:
@@ -48,7 +48,7 @@ jobs:
         run: |
           MODE="$INPUT_MODE"
           if [ -z "$MODE" ]; then
-            if [ "$SCHEDULE" = "5 17 * * 1-6" ]; then MODE=seven; else MODE=nine; fi
+            if [ "$SCHEDULE" = "5 18 * * 1-6" ]; then MODE=seven; else MODE=nine; fi
           fi
           case "$MODE" in seven|nine) ;; *) echo "Mode must be seven or nine"; exit 1;; esac
           node daily-check.mjs "$MODE"

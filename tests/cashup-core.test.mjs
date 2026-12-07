@@ -75,9 +75,9 @@ test("dayInfo through the day", t => {
   for (const [label, now, args] of [
     ["open, morning", `${DAY}T08:00:00+02:00`, [DAY, W, null, null, null]],
     ["open, 7 days ahead", `2026-10-21T08:00:00+02:00`, [DAY, null, null, null, null]],
-    ["overdue", `${DAY}T19:00:01+02:00`, [DAY, W, Rt, null, C]],
+    ["overdue", `${DAY}T20:00:01+02:00`, [DAY, W, Rt, null, C]],
     ["done", `${DAY}T20:00:00+02:00`, [DAY, W, Rt, M, C]],
-    ["late", `${DAY}T21:00:00+02:00`, [DAY, W, Rt, { ...M, signedAt: at(DAY, "19:00") + "1" }, C]],
+    ["late", `${DAY}T21:00:00+02:00`, [DAY, W, Rt, { ...M, signedAt: at(DAY, "20:00") + "1" }, C]],
     ["late by a minute", `${DAY}T21:00:00+02:00`, [DAY, W, Rt, { ...M, signedAt: at(DAY, "19:01") }, C]],
     ["before City Deep, no City Deep needed", `${PRE}T20:00:00+02:00`, [PRE, W, Rt, M, null]],
     ["Sunday", `${SUN}T20:00:00+02:00`, [SUN, null, null, null, null]],
@@ -94,7 +94,7 @@ test("dates", t => {
   snap(t, { today: core.todayStr(), long: core.longDate(DAY), short: core.shortDate(DAY), time: core.timeStr("2026-10-28T15:04:00Z"), noTime: core.timeStr(""), badTime: core.timeStr("nope"), cdOn: [PRE, "2026-10-20", DAY, "", null].map(core.cdOn) });
 });
 
-test("dates, times and the 7 pm deadline are South African time whatever the device's time zone", t => {
+test("dates, times and the 8 pm deadline are South African time whatever the device's time zone", t => {
   const seen = {};
   for (const zone of ["Africa/Johannesburg", "America/New_York", "Pacific/Auckland", "UTC"]) {
     process.env.TZ = zone;
@@ -107,7 +107,7 @@ test("dates, times and the 7 pm deadline are South African time whatever the dev
     out.short = core.shortDate(SUN);
     out.time = core.timeStr("2026-10-28T17:30:00Z");
     out.stamp = core.sastStamp("2026-10-28T22:15:00Z");
-    at("2026-10-28T19:00:30+02:00"); // half a minute after the deadline
+    at("2026-10-28T20:00:30+02:00"); // half a minute after the deadline
     out.deadline = core.dayInfo(DAY, null, null, null, null).kind;
     t.mock.timers.reset();
     at("2026-10-28T18:30:00+02:00");

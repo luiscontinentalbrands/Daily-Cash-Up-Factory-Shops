@@ -1,4 +1,4 @@
-exports[`7 pm, City Deep sheet without its own start date 1`] = `
+exports[`8 pm, City Deep sheet without its own start date 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -13,10 +13,10 @@ exports[`7 pm, City Deep sheet without its own start date 1`] = `
       "subject": "Cash up signatures missing – Sat, 17 Oct 2026",
       "html": [
         "<div style=\\"font-family:Arial,Helvetica,sans-serif;color:#1f1c18\\">",
-        "  <p>The factory shop cash up for <b>Sat, 17 Oct 2026</b> was not fully signed by the 7 pm deadline.</p>",
+        "  <p>The factory shop cash up for <b>Sat, 17 Oct 2026</b> was not fully signed by the 8 pm deadline.</p>",
         "  <p><b>Missing signature:</b> City Deep Retail</p>",
         "  <p><b>Already signed:</b></p><ul><li>Wholesale: Wanda Wholesale · 17 Oct, 17:00</li><li>Aeroton Retail: Rita Retail · 17 Oct, 17:05</li><li>Manager: Manny Manager · 17 Oct, 18:30</li></ul>",
-        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 7 pm every trading day (Monday to Saturday).</p></div>"
+        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 8 pm every trading day (Monday to Saturday).</p></div>"
       ],
       "attachments": []
     },
@@ -28,7 +28,7 @@ exports[`7 pm, City Deep sheet without its own start date 1`] = `
         "<div style=\\"font-family:Arial,Helvetica,sans-serif;color:#1f1c18;max-width:1000px\\">",
         "  <h2 style=\\"margin:0 0 4px\\">Factory Shop Cash Up</h2>",
         "  <div style=\\"color:#7a7268;margin-bottom:14px\\">Continental Brands · Aeroton and City Deep · Sat, 17 Oct 2026</div>",
-        "  <div style=\\"background:#f8e4e0;color:#b03a2a;padding:10px 14px;border-radius:8px;margin-bottom:14px\\"><b>Incomplete at 7 pm: missing City Deep Retail. A final report follows once it is complete.</b></div>",
+        "  <div style=\\"background:#f8e4e0;color:#b03a2a;padding:10px 14px;border-radius:8px;margin-bottom:14px\\"><b>Incomplete at 8 pm: missing City Deep Retail. A final report follows once it is complete.</b></div>",
         "  <table style=\\"border-collapse:collapse;font-size:13px;width:100%\\">",
         "    <thead><tr style=\\"background:#f7f4ef\\"><th style=\\"padding:6px 8px;text-align:left\\">Payment type</th>",
         "      <th style=\\"padding:6px 8px;text-align:right\\">Wholesale report</th><th style=\\"padding:6px 8px;text-align:right\\">Wholesale deposited</th><th style=\\"padding:6px 8px;text-align:right\\">Aeroton Retail report</th><th style=\\"padding:6px 8px;text-align:right\\">Aeroton Retail deposited</th><th style=\\"padding:6px 8px;text-align:right\\">City Deep Retail report</th><th style=\\"padding:6px 8px;text-align:right\\">City Deep Retail deposited</th>",
@@ -69,7 +69,7 @@ exports[`7 pm, City Deep sheet without its own start date 1`] = `
             "[\\"setFont\\",\\"helvetica\\",\\"bold\\"]",
             "[\\"setFontSize\\",10]",
             "[\\"setTextColor\\",154,106,18]",
-            "[\\"text\\",\\"INCOMPLETE at 7 pm - missing City Deep Retail\\",17,23.5,null]",
+            "[\\"text\\",\\"INCOMPLETE at 8 pm - missing City Deep Retail\\",17,23.5,null]",
             "[\\"setFillColor\\",247,244,239]",
             "[\\"rect\\",14,31,269,13,\\"F\\"]",
             "[\\"setFont\\",\\"helvetica\\",\\"bold\\"]",
@@ -418,7 +418,7 @@ exports[`7 pm, City Deep sheet without its own start date 1`] = `
 }
 `;
 
-exports[`7 pm, before City Deep 1`] = `
+exports[`8 pm, before City Deep 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -757,7 +757,7 @@ exports[`7 pm, before City Deep 1`] = `
 }
 `;
 
-exports[`7 pm, complete on time 1`] = `
+exports[`8 pm, complete on time 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -1166,7 +1166,7 @@ exports[`7 pm, complete on time 1`] = `
 }
 `;
 
-exports[`7 pm, manager signed after 7 pm counts as missing 1`] = `
+exports[`8 pm, manager signed after 8 pm counts as missing 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -1181,10 +1181,10 @@ exports[`7 pm, manager signed after 7 pm counts as missing 1`] = `
       "subject": "Cash up signatures missing – Wed, 28 Oct 2026",
       "html": [
         "<div style=\\"font-family:Arial,Helvetica,sans-serif;color:#1f1c18\\">",
-        "  <p>The factory shop cash up for <b>Wed, 28 Oct 2026</b> was not fully signed by the 7 pm deadline.</p>",
+        "  <p>The factory shop cash up for <b>Wed, 28 Oct 2026</b> was not fully signed by the 8 pm deadline.</p>",
         "  <p><b>Missing signature:</b> Manager</p>",
         "  <p><b>Already signed:</b></p><ul><li>Wholesale: Wanda Wholesale · 28 Oct, 17:00</li><li>Aeroton Retail: Rita Retail · 28 Oct, 17:05</li><li>City Deep Retail: Cindy Deep · 28 Oct, 17:10</li></ul>",
-        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 7 pm every trading day (Monday to Saturday).</p></div>"
+        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 8 pm every trading day (Monday to Saturday).</p></div>"
       ],
       "attachments": []
     },
@@ -1196,7 +1196,7 @@ exports[`7 pm, manager signed after 7 pm counts as missing 1`] = `
         "<div style=\\"font-family:Arial,Helvetica,sans-serif;color:#1f1c18;max-width:1000px\\">",
         "  <h2 style=\\"margin:0 0 4px\\">Factory Shop Cash Up</h2>",
         "  <div style=\\"color:#7a7268;margin-bottom:14px\\">Continental Brands · Aeroton and City Deep · Wed, 28 Oct 2026</div>",
-        "  <div style=\\"background:#f8e4e0;color:#b03a2a;padding:10px 14px;border-radius:8px;margin-bottom:14px\\"><b>Incomplete at 7 pm: missing Manager. A final report follows once it is complete.</b></div>",
+        "  <div style=\\"background:#f8e4e0;color:#b03a2a;padding:10px 14px;border-radius:8px;margin-bottom:14px\\"><b>Incomplete at 8 pm: missing Manager. A final report follows once it is complete.</b></div>",
         "  <table style=\\"border-collapse:collapse;font-size:13px;width:100%\\">",
         "    <thead><tr style=\\"background:#f7f4ef\\"><th style=\\"padding:6px 8px;text-align:left\\">Payment type</th>",
         "      <th style=\\"padding:6px 8px;text-align:right\\">Wholesale report</th><th style=\\"padding:6px 8px;text-align:right\\">Wholesale deposited</th><th style=\\"padding:6px 8px;text-align:right\\">Aeroton Retail report</th><th style=\\"padding:6px 8px;text-align:right\\">Aeroton Retail deposited</th><th style=\\"padding:6px 8px;text-align:right\\">City Deep Retail report</th><th style=\\"padding:6px 8px;text-align:right\\">City Deep Retail deposited</th>",
@@ -1237,7 +1237,7 @@ exports[`7 pm, manager signed after 7 pm counts as missing 1`] = `
             "[\\"setFont\\",\\"helvetica\\",\\"bold\\"]",
             "[\\"setFontSize\\",10]",
             "[\\"setTextColor\\",154,106,18]",
-            "[\\"text\\",\\"INCOMPLETE at 7 pm - missing Manager\\",17,23.5,null]",
+            "[\\"text\\",\\"INCOMPLETE at 8 pm - missing Manager\\",17,23.5,null]",
             "[\\"setFillColor\\",247,244,239]",
             "[\\"rect\\",14,31,269,13,\\"F\\"]",
             "[\\"setFont\\",\\"helvetica\\",\\"bold\\"]",
@@ -1549,7 +1549,7 @@ exports[`7 pm, manager signed after 7 pm counts as missing 1`] = `
             "[\\"text\\",\\"Manny Manager\\",223.25,49,null]",
             "[\\"setFont\\",\\"helvetica\\",\\"normal\\"]",
             "[\\"setTextColor\\",122,114,104]",
-            "[\\"text\\",\\"28 Oct 2026, 19:40\\",223.25,53.5,null]",
+            "[\\"text\\",\\"28 Oct 2026, 20:40\\",223.25,53.5,null]",
             "[\\"setFont\\",\\"helvetica\\",\\"normal\\"]",
             "[\\"setFontSize\\",8]",
             "[\\"setTextColor\\",122,114,104]",
@@ -1564,7 +1564,7 @@ exports[`7 pm, manager signed after 7 pm counts as missing 1`] = `
       "path": "shops/TestShopKey0123456789abc/emaillog/2026-10-28",
       "data": {
         "date": "2026-10-28",
-        "sentAt": "2026-10-28T17:45:00.000Z",
+        "sentAt": "2026-10-28T18:45:00.000Z",
         "complete": false,
         "missing": [
           "Manager"
@@ -1591,7 +1591,7 @@ exports[`7 pm, manager signed after 7 pm counts as missing 1`] = `
 }
 `;
 
-exports[`7 pm, nothing captured 1`] = `
+exports[`8 pm, nothing captured 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -1606,10 +1606,10 @@ exports[`7 pm, nothing captured 1`] = `
       "subject": "Cash up signatures missing – Wed, 28 Oct 2026",
       "html": [
         "<div style=\\"font-family:Arial,Helvetica,sans-serif;color:#1f1c18\\">",
-        "  <p>The factory shop cash up for <b>Wed, 28 Oct 2026</b> was not fully signed by the 7 pm deadline.</p>",
+        "  <p>The factory shop cash up for <b>Wed, 28 Oct 2026</b> was not fully signed by the 8 pm deadline.</p>",
         "  <p><b>Missing signatures:</b> Wholesale, Aeroton Retail, Manager, City Deep Retail</p>",
         "  <p>Nothing has been signed yet.</p>",
-        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 7 pm every trading day (Monday to Saturday).</p></div>"
+        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 8 pm every trading day (Monday to Saturday).</p></div>"
       ],
       "attachments": []
     },
@@ -1618,7 +1618,7 @@ exports[`7 pm, nothing captured 1`] = `
       "to": "martie@tastytreats.co.za",
       "subject": "INCOMPLETE – Factory Shop Cash Up – Wed, 28 Oct 2026",
       "html": [
-        "<div style=\\"font-family:Arial,Helvetica,sans-serif\\"><p>No cash up was captured for <b>Wed, 28 Oct 2026</b> by 7 pm.</p><p>A final report will follow if it is completed tonight.</p></div>"
+        "<div style=\\"font-family:Arial,Helvetica,sans-serif\\"><p>No cash up was captured for <b>Wed, 28 Oct 2026</b> by 8 pm.</p><p>A final report will follow if it is completed tonight.</p></div>"
       ],
       "attachments": []
     }
@@ -1658,7 +1658,7 @@ exports[`7 pm, nothing captured 1`] = `
 }
 `;
 
-exports[`7 pm, signatures missing 1`] = `
+exports[`8 pm, signatures missing 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -1673,10 +1673,10 @@ exports[`7 pm, signatures missing 1`] = `
       "subject": "Cash up signatures missing – Wed, 28 Oct 2026",
       "html": [
         "<div style=\\"font-family:Arial,Helvetica,sans-serif;color:#1f1c18\\">",
-        "  <p>The factory shop cash up for <b>Wed, 28 Oct 2026</b> was not fully signed by the 7 pm deadline.</p>",
+        "  <p>The factory shop cash up for <b>Wed, 28 Oct 2026</b> was not fully signed by the 8 pm deadline.</p>",
         "  <p><b>Missing signatures:</b> Manager, City Deep Retail</p>",
         "  <p><b>Already signed:</b></p><ul><li>Wholesale: Wanda Wholesale · 28 Oct, 17:00</li><li>Aeroton Retail: Rita Retail · 28 Oct, 17:05</li></ul>",
-        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 7 pm every trading day (Monday to Saturday).</p></div>"
+        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 8 pm every trading day (Monday to Saturday).</p></div>"
       ],
       "attachments": []
     },
@@ -1688,7 +1688,7 @@ exports[`7 pm, signatures missing 1`] = `
         "<div style=\\"font-family:Arial,Helvetica,sans-serif;color:#1f1c18;max-width:1000px\\">",
         "  <h2 style=\\"margin:0 0 4px\\">Factory Shop Cash Up</h2>",
         "  <div style=\\"color:#7a7268;margin-bottom:14px\\">Continental Brands · Aeroton and City Deep · Wed, 28 Oct 2026</div>",
-        "  <div style=\\"background:#f8e4e0;color:#b03a2a;padding:10px 14px;border-radius:8px;margin-bottom:14px\\"><b>Incomplete at 7 pm: missing Manager, City Deep Retail. A final report follows once it is complete.</b></div>",
+        "  <div style=\\"background:#f8e4e0;color:#b03a2a;padding:10px 14px;border-radius:8px;margin-bottom:14px\\"><b>Incomplete at 8 pm: missing Manager, City Deep Retail. A final report follows once it is complete.</b></div>",
         "  <table style=\\"border-collapse:collapse;font-size:13px;width:100%\\">",
         "    <thead><tr style=\\"background:#f7f4ef\\"><th style=\\"padding:6px 8px;text-align:left\\">Payment type</th>",
         "      <th style=\\"padding:6px 8px;text-align:right\\">Wholesale report</th><th style=\\"padding:6px 8px;text-align:right\\">Wholesale deposited</th><th style=\\"padding:6px 8px;text-align:right\\">Aeroton Retail report</th><th style=\\"padding:6px 8px;text-align:right\\">Aeroton Retail deposited</th><th style=\\"padding:6px 8px;text-align:right\\">City Deep Retail report</th><th style=\\"padding:6px 8px;text-align:right\\">City Deep Retail deposited</th>",
@@ -1729,7 +1729,7 @@ exports[`7 pm, signatures missing 1`] = `
             "[\\"setFont\\",\\"helvetica\\",\\"bold\\"]",
             "[\\"setFontSize\\",10]",
             "[\\"setTextColor\\",154,106,18]",
-            "[\\"text\\",\\"INCOMPLETE at 7 pm - missing Manager, City Deep Retail\\",17,23.5,null]",
+            "[\\"text\\",\\"INCOMPLETE at 8 pm - missing Manager, City Deep Retail\\",17,23.5,null]",
             "[\\"setFillColor\\",247,244,239]",
             "[\\"rect\\",14,31,269,13,\\"F\\"]",
             "[\\"setFont\\",\\"helvetica\\",\\"bold\\"]",
@@ -2074,7 +2074,7 @@ exports[`7 pm, signatures missing 1`] = `
 }
 `;
 
-exports[`9 pm, complete on time but no 7 pm run 1`] = `
+exports[`9 pm, complete on time but no 8 pm run 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -2481,7 +2481,7 @@ exports[`9 pm, complete on time but no 7 pm run 1`] = `
 }
 `;
 
-exports[`9 pm, completed late after an incomplete 7 pm report 1`] = `
+exports[`9 pm, completed late after an incomplete 8 pm report 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -2497,7 +2497,7 @@ exports[`9 pm, completed late after an incomplete 7 pm report 1`] = `
         "<div style=\\"font-family:Arial,Helvetica,sans-serif;color:#1f1c18;max-width:1000px\\">",
         "  <h2 style=\\"margin:0 0 4px\\">Factory Shop Cash Up – final</h2>",
         "  <div style=\\"color:#7a7268;margin-bottom:14px\\">Continental Brands · Aeroton and City Deep · Wed, 28 Oct 2026</div>",
-        "  <div style=\\"background:#f7edd6;color:#9a6a12;padding:10px 14px;border-radius:8px;margin-bottom:14px\\"><b>This replaces the incomplete 7 pm report. The last signature was at 19:40, after the 7 pm deadline.</b></div>",
+        "  <div style=\\"background:#f7edd6;color:#9a6a12;padding:10px 14px;border-radius:8px;margin-bottom:14px\\"><b>This replaces the incomplete 8 pm report. The last signature was at 20:40, after the 8 pm deadline.</b></div>",
         "  <table style=\\"border-collapse:collapse;font-size:13px;width:100%\\">",
         "    <thead><tr style=\\"background:#f7f4ef\\"><th style=\\"padding:6px 8px;text-align:left\\">Payment type</th>",
         "      <th style=\\"padding:6px 8px;text-align:right\\">Wholesale report</th><th style=\\"padding:6px 8px;text-align:right\\">Wholesale deposited</th><th style=\\"padding:6px 8px;text-align:right\\">Aeroton Retail report</th><th style=\\"padding:6px 8px;text-align:right\\">Aeroton Retail deposited</th><th style=\\"padding:6px 8px;text-align:right\\">City Deep Retail report</th><th style=\\"padding:6px 8px;text-align:right\\">City Deep Retail deposited</th>",
@@ -2514,7 +2514,7 @@ exports[`9 pm, completed late after an incomplete 7 pm report 1`] = `
         "  <p style=\\"margin:4px 0\\"><b>Damaged bank notes &amp; coins:</b> Wholesale R 100,00 (1 x R100 torn) · Aeroton Retail R 0,00 · City Deep Retail R 0,00 · <b>Total R 100,00</b></p>",
         "  <p style=\\"margin:4px 0\\"><b>Cashed up by:</b> Wholesale Wanda Wholesale · Aeroton Retail Rita Retail · City Deep Retail Cindy Deep</p>",
         "  <p style=\\"margin:4px 0\\"><b>Wholesale notes:</b> R50 short, float counted twice</p><p style=\\"margin:4px 0\\"><b>City Deep Retail notes:</b> Card machine offline 10 minutes</p>",
-        "  <table style=\\"margin-top:10px;font-size:14px\\"><tbody><tr><td style=\\"padding:4px 10px\\">Wholesale signature</td><td style=\\"padding:4px 10px\\">Wanda Wholesale · 28 Oct, 17:00</td></tr><tr><td style=\\"padding:4px 10px\\">Aeroton Retail signature</td><td style=\\"padding:4px 10px\\">Rita Retail · 28 Oct, 17:05</td></tr><tr><td style=\\"padding:4px 10px\\">City Deep Retail signature</td><td style=\\"padding:4px 10px\\">Cindy Deep · 28 Oct, 17:10</td></tr><tr><td style=\\"padding:4px 10px\\">Manager signature</td><td style=\\"padding:4px 10px\\">Manny Manager · 28 Oct, 19:40</td></tr></tbody></table>",
+        "  <table style=\\"margin-top:10px;font-size:14px\\"><tbody><tr><td style=\\"padding:4px 10px\\">Wholesale signature</td><td style=\\"padding:4px 10px\\">Wanda Wholesale · 28 Oct, 17:00</td></tr><tr><td style=\\"padding:4px 10px\\">Aeroton Retail signature</td><td style=\\"padding:4px 10px\\">Rita Retail · 28 Oct, 17:05</td></tr><tr><td style=\\"padding:4px 10px\\">City Deep Retail signature</td><td style=\\"padding:4px 10px\\">Cindy Deep · 28 Oct, 17:10</td></tr><tr><td style=\\"padding:4px 10px\\">Manager signature</td><td style=\\"padding:4px 10px\\">Manny Manager · 28 Oct, 20:40</td></tr></tbody></table>",
         "  <p style=\\"color:#7a7268;font-size:12px;margin-top:18px\\">Variance = deposited − report. Negative (red) means short; positive (amber) means over. Signature times are taken from the server clock (SAST).</p>",
         "  </div>"
       ],
@@ -2538,7 +2538,7 @@ exports[`9 pm, completed late after an incomplete 7 pm report 1`] = `
             "[\\"setFont\\",\\"helvetica\\",\\"bold\\"]",
             "[\\"setFontSize\\",10]",
             "[\\"setTextColor\\",154,106,18]",
-            "[\\"text\\",\\"Completed late - last signature at 19:40\\",17,23.5,null]",
+            "[\\"text\\",\\"Completed late - last signature at 20:40\\",17,23.5,null]",
             "[\\"setFillColor\\",247,244,239]",
             "[\\"rect\\",14,31,269,13,\\"F\\"]",
             "[\\"setFont\\",\\"helvetica\\",\\"bold\\"]",
@@ -2850,7 +2850,7 @@ exports[`9 pm, completed late after an incomplete 7 pm report 1`] = `
             "[\\"text\\",\\"Manny Manager\\",223.25,49,null]",
             "[\\"setFont\\",\\"helvetica\\",\\"normal\\"]",
             "[\\"setTextColor\\",122,114,104]",
-            "[\\"text\\",\\"28 Oct 2026, 19:40\\",223.25,53.5,null]",
+            "[\\"text\\",\\"28 Oct 2026, 20:40\\",223.25,53.5,null]",
             "[\\"setFont\\",\\"helvetica\\",\\"normal\\"]",
             "[\\"setFontSize\\",8]",
             "[\\"setTextColor\\",122,114,104]",
@@ -2888,11 +2888,11 @@ exports[`9 pm, completed late after an incomplete 7 pm report 1`] = `
 }
 `;
 
-exports[`9 pm, final already sent at 7 pm 1`] = `
+exports[`9 pm, final already sent at 8 pm 1`] = `
 {
   "exit": 0,
   "stdout": [
-    "Complete report already sent at 7 pm. Nothing to do."
+    "Complete report already sent at 8 pm. Nothing to do."
   ],
   "stderr": "",
   "mails": [],
@@ -2911,7 +2911,7 @@ exports[`9 pm, final already sent at 7 pm 1`] = `
 }
 `;
 
-exports[`9 pm, nothing captured and no 7 pm run 1`] = `
+exports[`9 pm, nothing captured and no 8 pm run 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -2938,7 +2938,7 @@ exports[`9 pm, nothing captured and no 7 pm run 1`] = `
         "  <p>The factory shop cash up for <b>Wed, 28 Oct 2026</b> is still not fully signed at 9 pm.</p>",
         "  <p><b>Missing signatures:</b> Wholesale, Aeroton Retail, Manager, City Deep Retail</p>",
         "  <p>Nothing has been signed yet.</p>",
-        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 7 pm every trading day (Monday to Saturday).</p></div>"
+        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 8 pm every trading day (Monday to Saturday).</p></div>"
       ],
       "attachments": []
     }
@@ -2992,7 +2992,7 @@ exports[`9 pm, still missing 1`] = `
         "  <p>The factory shop cash up for <b>Wed, 28 Oct 2026</b> is still not fully signed at 9 pm.</p>",
         "  <p><b>Missing signatures:</b> Aeroton Retail, Manager, City Deep Retail</p>",
         "  <p><b>Already signed:</b></p><ul><li>Wholesale: Wanda Wholesale · 28 Oct, 17:00</li></ul>",
-        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 7 pm every trading day (Monday to Saturday).</p></div>"
+        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 8 pm every trading day (Monday to Saturday).</p></div>"
       ],
       "attachments": []
     }
@@ -3028,7 +3028,7 @@ exports[`9 pm, still missing 1`] = `
 }
 `;
 
-exports[`9 pm, still missing and no 7 pm run 1`] = `
+exports[`9 pm, still missing and no 8 pm run 1`] = `
 {
   "exit": 0,
   "stdout": [
@@ -3401,7 +3401,7 @@ exports[`9 pm, still missing and no 7 pm run 1`] = `
         "  <p>The factory shop cash up for <b>Wed, 28 Oct 2026</b> is still not fully signed at 9 pm.</p>",
         "  <p><b>Missing signatures:</b> Aeroton Retail, Manager, City Deep Retail</p>",
         "  <p><b>Already signed:</b></p><ul><li>Wholesale: Wanda Wholesale · 28 Oct, 17:00</li></ul>",
-        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 7 pm every trading day (Monday to Saturday).</p></div>"
+        "  <p style=\\"color:#7a7268\\">The cash up must be completed and signed by Wholesale, Aeroton Retail, City Deep Retail and the Manager by 8 pm every trading day (Monday to Saturday).</p></div>"
       ],
       "attachments": []
     }
