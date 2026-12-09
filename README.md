@@ -83,7 +83,7 @@ The emails are sent from a Gmail account by GitHub. They need two secrets.
 
 GitHub → **Actions → Cash up daily check → Run workflow**. Choose mode `seven` and click **Run workflow**. Within a minute or two Ulla and Martie should get an email. You can enter a past date to test with real data.
 
-After that it runs by itself at **20:05** and **21:00**, Monday to Saturday. GitHub sometimes starts scheduled runs a few minutes late. The 8 pm check still judges each signature by the time it was made, not by when the job ran.
+After that it runs by itself at **20:05** and **21:00**, Monday to Saturday. GitHub sometimes starts scheduled runs late, occasionally hours late or the next morning. A late run still checks the right day (the last trading day whose 8 pm deadline has passed), the 8 pm check still judges each signature by the time it was made, not by when the job ran, and nobody gets the same email twice if the 9 pm run happens to start first. A run you start by hand with **Run workflow** always sends, even if that day's emails already went out.
 
 > GitHub pauses scheduled jobs in a repository with no activity for 60 days. If the emails stop, go to **Actions** and click **Enable workflow**.
 

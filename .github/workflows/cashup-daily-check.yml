@@ -3,7 +3,8 @@ name: Cash up daily check
 # Times are UTC. South Africa is UTC+2 all year.
 #   18:05 UTC = 20:05 SAST  → 8 pm check (alert Ulla, report to Martie)
 #   19:00 UTC = 21:00 SAST  → 9 pm follow-up (final report to Martie if the day was signed late)
-# Monday to Saturday only. GitHub can start scheduled runs a few minutes late.
+# Monday to Saturday only. GitHub can start scheduled runs late, sometimes hours late or the next morning:
+# a scheduled run still checks the last trading day whose 8 pm deadline has passed (SCHEDULE tells the script it was scheduled).
 on:
   schedule:
     - cron: "5 18 * * 1-6"

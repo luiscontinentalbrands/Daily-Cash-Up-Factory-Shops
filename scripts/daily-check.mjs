@@ -42,15 +42,28 @@ const FROM = process.env.MAIL_FROM || `Factory Shop Cash Up <${process.env.SMTP_
 // ---------- dates ----------
 const ymd = d => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 const hourSAST = Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
-// If a delayed 9 pm run only starts after midnight, it still checks the previous trading day.
+const noon = date => new Date(`${date}T12:00:00Z`);
+const addDays = (date, n) => new Date(noon(date).getTime() + n * 86400000).toISOString().slice(0, 10);
+const isSunday = date => noon(date).getUTCDay() === 0;
+const tradingDayBefore = date => { let d = addDays(date, -1); while (isSunday(d)) d = addDays(d, -1); return d; };
+const deadlineOf = date => new Date(`${date}T${String(DEADLINE_HOUR).padStart(2, "0")}:00:00+02:00`);
+const niceDateOf = date => noon(date).toLocaleDateString("en-ZA", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" });
+// GitHub can start a scheduled 8 pm or 9 pm run hours late, even the next morning (SCHEDULE is only set for scheduled runs).
+// A scheduled run therefore checks the last trading day whose 8 pm deadline has passed, not the day it happens to start on.
+const SCHEDULED = !!process.env.SCHEDULE && (MODE === "seven" || MODE === "nine");
+function lastDeadlineDay() {
+  const t = ymd(new Date());
+  let d = Date.now() >= deadlineOf(t).getTime() ? t : addDays(t, -1);
+  while (isSunday(d)) d = addDays(d, -1);
+  return d;
+}
+// A run started by hand with no date checks today; before 6 am, the day before.
 const today = hourSAST < 6 ? ymd(new Date(Date.now() - 12 * 3600 * 1000)) : ymd(new Date());
-const DATE = process.env.CASHUP_DATE || today;
+const DATE = process.env.CASHUP_DATE || (SCHEDULED ? lastDeadlineDay() : today);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE)) { console.error("Date must be YYYY-MM-DD."); process.exit(1); }
-const DEADLINE = new Date(`${DATE}T${String(DEADLINE_HOUR).padStart(2, "0")}:00:00+02:00`);
-const [Y, M, D] = DATE.split("-").map(Number);
-const dayName = new Date(Date.UTC(Y, M - 1, D, 12)).toLocaleDateString("en-ZA", { timeZone: "UTC", weekday: "short" });
-const niceDate = new Date(Date.UTC(Y, M - 1, D, 12)).toLocaleDateString("en-ZA", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" });
-if (dayName.startsWith("Sun")) { console.log(`${DATE} is a Sunday, not a trading day. Nothing to do.`); process.exit(0); }
+const DEADLINE = deadlineOf(DATE);
+const niceDate = niceDateOf(DATE);
+if (isSunday(DATE)) { console.log(`${DATE} is a Sunday, not a trading day. Nothing to do.`); process.exit(0); }
 
 // ---------- helpers ----------
 const vcolor = v => { const a = Math.round(v * 100) / 100; return a === 0 ? "#2f6b3a" : a > 0 ? "#9a6a12" : "#b03a2a"; };
@@ -63,11 +76,17 @@ const signedTime = doc => doc?.signedAtServer?.toDate ? doc.signedAtServer.toDat
 // ---------- read the day ----------
 // City Deep Retail is required from CD_START (cashup-core.js; firestore.rules has the same date)
 const ids = ["wholesale", "retail", "manager", "citydeep", "cdmanager"];
-const snaps = await Promise.all(ids.map(d => db.doc(`${base}/cashups/${DATE}_${d}`).get()));
-// Tidied the same way the app does (e.g. older retail sheets: EFT counted as Credit card); signedAt becomes the server time
-const [W, Rt, Mg, Cd0, Cm0] = snaps.map((s, i) => (s.exists ? normalize(s.data(), DATE, ids[i]) : null));
-const withCD = DATE >= CD_START || !!Cd0;
-const Cd = withCD ? Cd0 : null, Cm = withCD ? Cm0 : null;
+async function readDay(date) {
+  const snaps = await Promise.all(ids.map(d => db.doc(`${base}/cashups/${date}_${d}`).get()));
+  // Tidied the same way the app does (e.g. older retail sheets: EFT counted as Credit card); signedAt becomes the server time
+  const [W, Rt, Mg, Cd0, Cm0] = snaps.map((s, i) => (s.exists ? normalize(s.data(), date, ids[i]) : null));
+  const withCD = date >= CD_START || !!Cd0;
+  const logRef = db.doc(`${base}/emaillog/${date}`);
+  const logSnap = await logRef.get();
+  return { W, Rt, Mg, Cd: withCD ? Cd0 : null, Cm: withCD ? Cm0 : null, withCD, logRef, log: logSnap.exists ? logSnap.data() : {} };
+}
+const day = await readDay(DATE);
+const { W, Rt, Mg, Cd, Cm, withCD, logRef, log } = day;
 const signedNow = d => !!d && d.status === "signed";
 // The 8 pm check judges the day as it stood at the deadline, even if GitHub starts the job late.
 const signedByDeadline = d => signedNow(d) && (signedTime(d)?.getTime() ?? Infinity) <= DEADLINE.getTime();
@@ -79,10 +98,6 @@ if (!signed(Mg)) missing.push("Manager");
 if (withCD && !signed(Cd)) missing.push("City Deep Retail");
 const complete = missing.length === 0;
 const nothing = !W && !Rt && !Mg && !Cd && !Cm;
-
-const logRef = db.doc(`${base}/emaillog/${DATE}`);
-const logSnap = await logRef.get();
-const log = logSnap.exists ? logSnap.data() : {};
 
 // ---------- build report ----------
 function line(doc, k, f) { return num(doc?.lines?.[k]?.[f]); }
@@ -142,10 +157,10 @@ function alertHtml(lead) {
   <p style="color:#7a7268">The cash up must be completed and signed by Wholesale, Aeroton Retail${withCD ? ", City Deep Retail" : ""} and the Manager by 8 pm every trading day (Monday to Saturday).</p></div>`;
 }
 // A shop sheet signed with payment types more than R1000 out (big: from bigVariances)
-function bigVarianceHtml(dept, doc, big) {
+function bigVarianceHtml(dept, doc, big, nice) {
   const th = 'style="padding:6px 10px;text-align:right"', td = 'style="padding:6px 10px;text-align:right;border-bottom:1px solid #eee"';
   return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1f1c18">
-  <p>The <b>${DEPTS[dept]}</b> cash up for <b>${esc(niceDate)}</b> was signed with ${big.length === 1 ? "a payment type" : "payment types"} more than ${R(BIG_VARIANCE)} out.</p>
+  <p>The <b>${DEPTS[dept]}</b> cash up for <b>${esc(nice)}</b> was signed with ${big.length === 1 ? "a payment type" : "payment types"} more than ${R(BIG_VARIANCE)} out.</p>
   <table style="border-collapse:collapse;font-size:14px">
     <thead><tr style="background:#f7f4ef"><th style="padding:6px 10px;text-align:left">Payment type</th><th ${th}>Per report</th><th ${th}>Deposited</th><th ${th}>Variance</th></tr></thead>
     <tbody>${big.map(({ m, variance }) => `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee">${methodLabel(m, dept)}</td><td ${td}>${R(line(doc, m.k, "report"))}</td><td ${td}>${R(countedTotal(doc, m.k))}</td><td style="padding:6px 10px;text-align:right;border-bottom:1px solid #eee;color:${vcolor(variance)}"><b>${RV(variance)}</b></td></tr>`).join("")}</tbody>
@@ -176,8 +191,18 @@ async function send(to, subject, html, pdfStatus) {
 // ---------- run ----------
 const now = new Date().toISOString();
 if (MODE === "seven") {
-  if (!complete) {
+  // A scheduled run that GitHub started late can come after this day's 9 pm run, or after another 8 pm run: nothing is sent twice.
+  // (A run started by hand always sends, so a report can be sent again on purpose.)
+  if (SCHEDULED && log.sentAt) { console.log(`The 8 pm check for ${DATE} already ran. Nothing to do.`); process.exit(0); }
+  const ninePmDone = SCHEDULED && !!(log.checkedAt9pm || log.finalSentAt);
+  // the 9 pm run already told Ulla it was still missing
+  if (!complete && !(ninePmDone && log.checkedAt9pm)) {
     await send(ALERT_TO, `Cash up signatures missing – ${niceDate}`, alertHtml(`The factory shop cash up for <b>${esc(niceDate)}</b> was not fully signed by the 8 pm deadline.`));
+  }
+  if (ninePmDone) {
+    console.log("The 9 pm check already sent Martie the report.");
+    await logRef.set({ date: DATE, sentAt: now, complete, missing, ullaAlerted: !complete }, { merge: true });
+    process.exit(0);
   }
   if (nothing) {
     await send(REPORT_TO, `INCOMPLETE – Factory Shop Cash Up – ${niceDate}`, `<div style="font-family:Arial,Helvetica,sans-serif"><p>No cash up was captured for <b>${esc(niceDate)}</b> by 8 pm.</p><p>A final report will follow if it is completed tonight.</p></div>`);
@@ -212,16 +237,22 @@ if (MODE === "seven") {
     await logRef.set({ date: DATE, missingAt9pm: missing, checkedAt9pm: now }, { merge: true });
   }
 } else if (MODE === "bigvar") {
-  // once per signature: a sheet reopened and signed again with a big difference is emailed again
-  const sent = log.bigVarianceSent || {};
+  // With no date given, the trading day before is checked too: GitHub sometimes skips runs or starts them hours late,
+  // so a sheet signed after the last run of its day is still emailed the next day.
+  const dates = process.env.CASHUP_DATE ? [DATE] : [tradingDayBefore(DATE), DATE];
   let emailed = 0;
-  for (const [dept, doc] of [["wholesale", W], ["retail", Rt], ...(withCD ? [["citydeep", Cd]] : [])]) {
-    if (!signedNow(doc) || sent[dept] === doc.signedAt) continue;
-    const big = bigVariances(doc);
-    if (!big.length) continue;
-    await send(BIG_VARIANCE_TO, `Large difference signed – ${DEPTS[dept]} – ${niceDate}`, bigVarianceHtml(dept, doc, big));
-    await logRef.set({ date: DATE, bigVarianceSent: { [dept]: doc.signedAt } }, { merge: true });
-    emailed++;
+  for (const date of dates) {
+    const { W, Rt, Cd, withCD, logRef, log } = date === DATE ? day : await readDay(date);
+    // once per signature: a sheet reopened and signed again with a big difference is emailed again
+    const sent = log.bigVarianceSent || {};
+    for (const [dept, doc] of [["wholesale", W], ["retail", Rt], ...(withCD ? [["citydeep", Cd]] : [])]) {
+      if (!signedNow(doc) || sent[dept] === doc.signedAt) continue;
+      const big = bigVariances(doc);
+      if (!big.length) continue;
+      await send(BIG_VARIANCE_TO, `Large difference signed – ${DEPTS[dept]} – ${niceDateOf(date)}`, bigVarianceHtml(dept, doc, big, niceDateOf(date)));
+      await logRef.set({ date, bigVarianceSent: { [dept]: doc.signedAt } }, { merge: true });
+      emailed++;
+    }
   }
   if (!emailed) console.log("No new sheet signed with a difference over R1000.");
 } else {

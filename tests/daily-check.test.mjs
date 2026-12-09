@@ -113,3 +113,19 @@ const bigCases = [
   ["large difference: Sunday", "bigvar", { date: SUN, now: `${SUN}T12:00:00+02:00` }],
 ];
 for (const [label, mode, opts] of bigCases) test(label, t => snap(t, run(mode, opts)));
+
+// ---------- GitHub starting a scheduled run late (hours late, even the next morning) ----------
+const AT8 = { SCHEDULE: "5 18 * * 1-6" }, AT9 = { SCHEDULE: "0 19 * * 1-6" };
+const logFor = (date, l) => ({ [`emaillog/${date}`]: l });
+const lateCases = [
+  ["scheduled 8 pm run on time checks today", "seven", { date: null, docs: dayDocs(DAY, { signed: ALL }), now: `${DAY}T20:05:00+02:00`, env: AT8 }],
+  ["scheduled 8 pm run started the next morning checks the day before", "seven", { date: null, docs: dayDocs(DAY, { signed: ["wholesale", "retail"] }), now: "2026-10-29T08:03:00+02:00", env: AT8 }],
+  ["scheduled Saturday 9 pm run started on Monday checks Saturday", "nine", { date: null, docs: dayDocs(PRE, { signed: ["wholesale", "retail", "manager"] }), now: "2026-10-19T09:00:00+02:00", env: AT9 }],
+  ["scheduled 8 pm run after the 8 pm check already ran sends nothing", "seven", { date: null, docs: { ...dayDocs(DAY, { signed: ALL }), ...logFor(DAY, { sentAt: at(DAY, "20:06"), martieFinalSent: true }) }, now: "2026-10-29T08:03:00+02:00", env: AT8 }],
+  ["scheduled 8 pm run after the 9 pm run said it is still missing sends nothing", "seven", { date: null, docs: { ...dayDocs(DAY, { signed: ["wholesale"] }), ...logFor(DAY, { missingAt9pm: ["Aeroton Retail", "Manager", "City Deep Retail"], checkedAt9pm: at(DAY, "21:00") }) }, now: "2026-10-29T08:03:00+02:00", env: AT8 }],
+  ["scheduled 8 pm run after the 9 pm run sent a late-signed report only alerts Ulla", "seven", { date: null, docs: { ...dayDocs(DAY, { signed: ALL, late: true }), ...logFor(DAY, { complete: true, martieFinalSent: true, finalSentAt: at(DAY, "21:00") }) }, now: "2026-10-29T08:03:00+02:00", env: AT8 }],
+  ["a run started by hand sends again even if the 8 pm check already ran", "seven", { docs: dayDocs(DAY, { signed: ALL }), log: { sentAt: at(DAY, "20:06"), martieFinalSent: true } }],
+  ["large difference: with no date, a sheet signed the day before is still emailed", "bigvar", { date: null, docs: bigRetail(), now: "2026-10-29T09:00:00+02:00" }],
+  ["large difference: with no date, the day before already emailed", "bigvar", { date: null, docs: { ...bigRetail(), ...logFor(DAY, { bigVarianceSent: { retail: "2026-10-28T15:05:00.000Z" } }) }, now: "2026-10-29T09:00:00+02:00" }],
+];
+for (const [label, mode, opts] of lateCases) test(label, t => snap(t, run(mode, opts)));

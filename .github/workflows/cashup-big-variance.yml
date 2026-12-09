@@ -2,7 +2,7 @@ name: Cash up large difference check
 
 # Every 15 minutes, Monday to Saturday, 06:00 to 21:45 South African time (UTC+2 all year):
 # emails Ulla and Luis once for each shop sheet signed with a payment type more than R1000 out.
-# GitHub can start scheduled runs a few minutes late.
+# GitHub can start scheduled runs late or skip some, so each run also checks the trading day before.
 on:
   schedule:
     - cron: "*/15 4-19 * * 1-6"
